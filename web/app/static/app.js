@@ -633,8 +633,6 @@ function renderRoadmap(topRecs) {
     if (targetSchool) {
         const meta = SCHOOL_METADATA[targetSchool] || {};
         const schoolName = meta.name || targetSchool;
-        const targetSchoolRecs = topRecs.filter(r => r.university_code === targetSchool);
-        const extraRecs = topRecs.filter(r => r.university_code !== targetSchool);
 
         const bannerEl = document.createElement("div");
         bannerEl.className = "roadmap-school-filter-banner";
@@ -646,10 +644,10 @@ function renderRoadmap(topRecs) {
                 </div>
                 <div>
                     <div style="color: #1e3a8a; font-size: 0.95rem; font-weight: 700;">
-                        <i class="fa-solid fa-filter text-primary"></i> ${extraRecs.length > 0 ? `Đang ưu tiên gợi ý ${targetSchoolRecs.length} ngành thuộc: ${schoolName} (${targetSchool})` : `Đang đề xuất ${topRecs.length} ngành xét tuyển thuộc: ${schoolName} (${targetSchool})`}
+                        <i class="fa-solid fa-filter text-primary"></i> Đang hiển thị ${topRecs.length} ngành xét tuyển của riêng trường: ${schoolName} (${targetSchool})
                     </div>
                     <div style="font-size: 0.78rem; color: #475569; margin-top: 2px;">
-                        ${extraRecs.length > 0 ? `Đã bổ sung thêm ${extraRecs.length} ngành cùng lĩnh vực từ các trường đối tác tương đương để bạn luôn nhận đủ 10 nguyện vọng Tỷ Lệ Vàng.` : `Toàn bộ danh sách nguyện vọng dưới đây ưu tiên tối đa các ngành của riêng trường <strong>${targetSchool}</strong> theo đúng nguyện vọng của bạn.`}
+                        Toàn bộ danh sách dưới đây 100% thuộc về <strong>${schoolName} (${targetSchool})</strong> theo đúng yêu cầu của bạn (không pha tạp trường khác).
                     </div>
                 </div>
             </div>
@@ -658,6 +656,31 @@ function renderRoadmap(topRecs) {
             </button>
         `;
         roadmapContainer.appendChild(bannerEl);
+    }
+
+    // Khởi tạo Thanh Tìm Kiếm Ngành Nhanh
+    const searchBarContainer = document.getElementById("major-search-bar-container");
+    const searchInput = document.getElementById("major-search-input");
+    const clearBtn = document.getElementById("btn-clear-major-search");
+    const visibleCountEl = document.getElementById("search-visible-count");
+    const totalCountEl = document.getElementById("search-total-count");
+
+    if (searchBarContainer) {
+        if (topRecs.length > 0) {
+            searchBarContainer.style.display = "flex";
+            if (searchInput) {
+                searchInput.value = "";
+                const targetSchoolName = targetSchool ? (SCHOOL_METADATA[targetSchool]?.name || targetSchool) : "";
+                searchInput.placeholder = targetSchool 
+                    ? `🔍 Tìm kiếm ngành trong ${targetSchoolName} (vd: Toán, Sư phạm, Tiếng Anh...)`
+                    : `🔍 Nhập tên ngành bạn muốn tìm (vd: Sư phạm, Toán, CNTT, Tiếng Anh...)`;
+            }
+            if (clearBtn) clearBtn.style.display = "none";
+            if (visibleCountEl) visibleCountEl.textContent = topRecs.length;
+            if (totalCountEl) totalCountEl.textContent = topRecs.length;
+        } else {
+            searchBarContainer.style.display = "none";
+        }
     }
 
     topRecs.forEach((item, idx) => {
@@ -798,6 +821,11 @@ function renderRoadmap(topRecs) {
 
         const el = document.createElement("div");
         el.className = `roadmap-item ${roleClass}`;
+        el.setAttribute("data-major-name", (item.major_name || "").toLowerCase());
+        el.setAttribute("data-major-code", (item.major_code || "").toLowerCase());
+        el.setAttribute("data-combination", (item.combination_code || "").toLowerCase());
+        el.setAttribute("data-category", (item.major_category || "").toLowerCase());
+        el.setAttribute("data-university", (item.university_name || "").toLowerCase());
         el.innerHTML = `
             ${highlightBannerHtml}
             <div class="roadmap-main-row">
@@ -946,6 +974,70 @@ function renderRoadmap(topRecs) {
         roadmapContainer.appendChild(el);
     });
 }
+
+// Hàm tìm kiếm và lọc tức thì ngành trong trường
+window.filterRoadmapMajors = function() {
+    const input = document.getElementById("major-search-input");
+    const clearBtn = document.getElementById("btn-clear-major-search");
+    const visibleCountEl = document.getElementById("search-visible-count");
+    const totalCountEl = document.getElementById("search-total-count");
+    const roadmapContainer = document.getElementById("roadmap-items");
+
+    if (!input || !roadmapContainer) return;
+
+    const query = input.value.trim().toLowerCase();
+    if (clearBtn) {
+        clearBtn.style.display = query.length > 0 ? "flex" : "none";
+    }
+
+    const items = roadmapContainer.querySelectorAll(".roadmap-item");
+    let visibleCount = 0;
+
+    items.forEach(item => {
+        const name = item.getAttribute("data-major-name") || "";
+        const code = item.getAttribute("data-major-code") || "";
+        const combo = item.getAttribute("data-combination") || "";
+        const cat = item.getAttribute("data-category") || "";
+        const uni = item.getAttribute("data-university") || "";
+
+        const matches = !query || name.includes(query) || code.includes(query) || combo.includes(query) || cat.includes(query) || uni.includes(query);
+
+        if (matches) {
+            item.style.display = "";
+            visibleCount++;
+        } else {
+            item.style.display = "none";
+        }
+    });
+
+    if (visibleCountEl) visibleCountEl.textContent = visibleCount;
+    if (totalCountEl) totalCountEl.textContent = items.length;
+
+    // Hiển thị trạng thái rỗng nếu không có ngành nào khớp từ khóa
+    const existingEmpty = document.getElementById("search-empty-state");
+    if (existingEmpty) existingEmpty.remove();
+
+    if (visibleCount === 0 && items.length > 0) {
+        const emptyDiv = document.createElement("div");
+        emptyDiv.id = "search-empty-state";
+        emptyDiv.className = "empty-search-state";
+        emptyDiv.innerHTML = `
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <div>Không tìm thấy ngành nào phù hợp với từ khóa "<strong>${input.value.trim()}</strong>" trong trường này.</div>
+            <div style="margin-top: 0.5rem; font-size: 0.82rem; color: #94a3b8;">Bạn hãy thử từ khóa ngắn hơn (ví dụ: "Toán", "Văn", "Sư phạm", "Anh", "Công nghệ"...)</div>
+        `;
+        roadmapContainer.appendChild(emptyDiv);
+    }
+};
+
+window.clearMajorSearch = function() {
+    const input = document.getElementById("major-search-input");
+    if (input) {
+        input.value = "";
+        input.focus();
+    }
+    filterRoadmapMajors();
+};
 
 // Render Dashboard & 3-Tier Categorization
 function populateDashboard(data) {

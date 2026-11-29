@@ -51,8 +51,25 @@ def test_target_school_filter():
         assert r["university_code"] == "PTIT", f"Expected PTIT but got {r['university_code']}!"
     print("==> PTIT PASS: 100% các ngành gợi ý đều thuộc PTIT! ✓")
 
-    # 3. Test với target_school = 'ALL' (Gợi ý mở rộng toàn quốc)
-    print("\n--- 3. Kiểm tra với target_school = 'ALL' ---")
+    # 3. Test với trường HCMUE (ĐH Sư phạm TP.HCM)
+    print("\n--- 3. Kiểm tra với target_school = 'HCMUE' ---")
+    payload_hcmue = {
+        "exam_scores": {"Toán": 8.5, "Ngữ văn": 8.5, "Tiếng Anh": 8.0, "Lịch sử": 8.5, "Địa lý": 8.0},
+        "target_school": "HCMUE",
+        "user_interest": "Em muốn học ngành sư phạm hoặc tâm lý học tại ĐH Sư phạm TP.HCM",
+        "priority_area": "KV1"
+    }
+    res_hcmue = client.post("/api/consult", json=payload_hcmue)
+    assert res_hcmue.status_code == 200
+    top_recs_hcmue = res_hcmue.json()["data"]["final_report"]["top_recommendations"]
+    assert len(top_recs_hcmue) > 0, "No recommendations returned for HCMUE!"
+    for r in top_recs_hcmue:
+        print(f"  + NV: {r['major_name']} | Trường: {r['university_code']} ({r['university_name']})")
+        assert r["university_code"] == "HCMUE", f"Strict mode violated: expected HCMUE but got {r['university_code']}!"
+    print("==> HCMUE PASS: 100% các ngành gợi ý đều thuộc HCMUE, không hề có trường khác! ✓")
+
+    # 4. Test với target_school = 'ALL' (Gợi ý mở rộng toàn quốc)
+    print("\n--- 4. Kiểm tra với target_school = 'ALL' ---")
     payload_all = {
         "exam_scores": {"Toán": 8.0, "Vật lý": 7.5, "Hóa học": 7.5, "Ngữ văn": 7.0, "Tiếng Anh": 8.0},
         "target_school": "ALL",

@@ -866,6 +866,20 @@
                 <!-- AI Empathy Callout Bar in Section 4 -->
                 <div id="roadmap-empathy-banner" class="roadmap-empathy-banner mb-3 hidden"></div>
 
+                <!-- Khung Tìm Kiếm Ngành Nhanh Trong Trường Đã Chọn -->
+                <div id="major-search-bar-container" class="major-search-toolbar mb-3" style="display: none;">
+                    <div class="major-search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="major-search-input" placeholder="🔍 Nhập tên ngành bạn muốn tìm trong trường này (vd: Toán, Sư phạm, Tiếng Anh...)" oninput="filterRoadmapMajors()" />
+                        <button type="button" id="btn-clear-major-search" class="btn-clear-search" onclick="clearMajorSearch()" title="Xóa từ khóa" style="display: none;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div id="major-search-count-badge" class="major-search-badge">
+                        Hiển thị <strong id="search-visible-count">0</strong> / <span id="search-total-count">0</span> ngành
+                    </div>
+                </div>
+
                 <div id="roadmap-items" class="roadmap-items">
                     <!-- Populated dynamically -->
                 </div>

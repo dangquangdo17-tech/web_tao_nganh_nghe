@@ -7320,5 +7320,119 @@ table.data-table tr:hover {
     }
 }
 
+/* =========================================================================
+   IN-SCHOOL MAJOR QUICK SEARCH TOOLBAR
+   ========================================================================= */
+.major-search-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0.55rem 0.95rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.major-search-toolbar:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.major-search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1;
+    min-width: 250px;
+}
+
+.major-search-box .search-icon {
+    color: #64748b;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.major-search-toolbar:focus-within .search-icon {
+    color: #3b82f6;
+}
+
+.major-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.major-search-box input::placeholder {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.btn-clear-search {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-clear-search:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.major-search-badge {
+    font-size: 0.82rem;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.major-search-badge strong {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.empty-search-state {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: #f8fafc;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    color: #64748b;
+    font-size: 0.92rem;
+    margin: 1rem 0;
+}
+
+.empty-search-state i {
+    font-size: 2rem;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.empty-search-state strong {
+    color: #0f172a;
+}
+
+
 
 

@@ -46,7 +46,6 @@ def synthesizer_node(state: CounselorState) -> Dict[str, Any]:
     query_category = state.target_category
     if query_category == "Tất cả" or not query_category:
         query_category = None
-    # Nếu người dùng đã chọn rõ category (ví dụ "Khoa học Giáo dục"), luôn tôn trọng lựa chọn đó!
 
     # Truy vấn cơ sở dữ liệu điểm chuẩn (hỗ trợ lọc theo trường mục tiêu, vùng và học phí)
     target_school = getattr(state, "target_school", None)
@@ -54,37 +53,38 @@ def synthesizer_node(state: CounselorState) -> Dict[str, Any]:
         target_school = None
 
     target_tuition = getattr(state, "target_tuition", "Tất cả")
-    benchmarks = DatabaseManager.search_benchmarks(
-        combinations=combo_names,
-        min_score=10.0,
-        max_score=45.0,
-        region=state.target_region,
-        category=query_category,
-        tuition_level=target_tuition,
-        university_code=target_school
-    )
 
-    # Nếu người dùng chọn trường cụ thể mà số lượng ngành khớp ít hơn 8, nới lỏng category để lấy toàn bộ ngành của trường đó
-    if target_school and len(benchmarks) < 8:
-        expanded_school_benchmarks = DatabaseManager.search_benchmarks(
+    if target_school:
+        # CHẾ ĐỘ NGHIÊM NGẶT DUY NHẤT 1 TRƯỜNG (Strict Single School Mode):
+        # 100% CHỈ LẤY CÁC NGÀNH THUỘC DUY NHẤT TRƯỜNG ĐƯỢC CHỌN, TUYỆT ĐỐI KHÔNG BỔ SUNG TRƯỜNG NGOÀI!
+        benchmarks = DatabaseManager.search_benchmarks(
             combinations=combo_names,
             min_score=10.0,
             max_score=45.0,
+            category=query_category,
             university_code=target_school
         )
-        existing_ids = {b["benchmark_id"] for b in benchmarks}
-        for eb in expanded_school_benchmarks:
-            if eb["benchmark_id"] not in existing_ids:
-                benchmarks.append(eb)
-                existing_ids.add(eb["benchmark_id"])
+        # Nếu theo category chọn trước có ít ngành (< 6), tự động mở rộng toàn bộ các ngành của trường đó cho thí sinh
+        if len(benchmarks) < 6:
+            expanded_school_benchmarks = DatabaseManager.search_benchmarks(
+                combinations=combo_names,
+                min_score=10.0,
+                max_score=45.0,
+                university_code=target_school
+            )
+            existing_ids = {b["benchmark_id"] for b in benchmarks}
+            for eb in expanded_school_benchmarks:
+                if eb["benchmark_id"] not in existing_ids:
+                    benchmarks.append(eb)
+                    existing_ids.add(eb["benchmark_id"])
 
-    # Đánh dấu các ngành chính thức thuộc trường mục tiêu
-    for b in benchmarks:
-        b["is_supplementary"] = False
-
-    # Nếu trường mục tiêu có ít hơn 10 ngành, chuẩn bị thêm các ngành cùng phân khúc để luôn đủ 10 nguyện vọng Tỷ Lệ Vàng
-    if target_school and len(benchmarks) < 10:
-        general_benchmarks = DatabaseManager.search_benchmarks(
+        # Bảo đảm 100% loại bỏ bất kỳ trường nào khác ngoài target_school
+        benchmarks = [b for b in benchmarks if b["university_code"].strip().upper() == target_school.strip().upper()]
+        for b in benchmarks:
+            b["is_supplementary"] = False
+    else:
+        # Chế độ tìm kiếm mở rộng tất cả các trường
+        benchmarks = DatabaseManager.search_benchmarks(
             combinations=combo_names,
             min_score=10.0,
             max_score=45.0,
@@ -92,13 +92,8 @@ def synthesizer_node(state: CounselorState) -> Dict[str, Any]:
             category=query_category,
             tuition_level=target_tuition
         )
-        current_b_ids = {b["benchmark_id"] for b in benchmarks}
-        for gb in general_benchmarks:
-            if gb["benchmark_id"] not in current_b_ids:
-                gb_copy = dict(gb)
-                gb_copy["is_supplementary"] = True
-                benchmarks.append(gb_copy)
-                current_b_ids.add(gb["benchmark_id"])
+        for b in benchmarks:
+            b["is_supplementary"] = False
 
     safety_list = []
     target_list = []
