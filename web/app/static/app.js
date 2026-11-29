@@ -633,6 +633,9 @@ function renderRoadmap(topRecs) {
     if (targetSchool) {
         const meta = SCHOOL_METADATA[targetSchool] || {};
         const schoolName = meta.name || targetSchool;
+        const targetSchoolRecs = topRecs.filter(r => r.university_code === targetSchool);
+        const extraRecs = topRecs.filter(r => r.university_code !== targetSchool);
+
         const bannerEl = document.createElement("div");
         bannerEl.className = "roadmap-school-filter-banner";
         bannerEl.style.cssText = "display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%); border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 0.85rem 1.1rem; margin-bottom: 1.15rem; box-shadow: 0 2px 4px rgba(59,130,246,0.06);";
@@ -643,10 +646,10 @@ function renderRoadmap(topRecs) {
                 </div>
                 <div>
                     <div style="color: #1e3a8a; font-size: 0.95rem; font-weight: 700;">
-                        <i class="fa-solid fa-filter text-primary"></i> Đang đề xuất ${topRecs.length} ngành xét tuyển thuộc: ${schoolName} (${targetSchool})
+                        <i class="fa-solid fa-filter text-primary"></i> ${extraRecs.length > 0 ? `Đang ưu tiên gợi ý ${targetSchoolRecs.length} ngành thuộc: ${schoolName} (${targetSchool})` : `Đang đề xuất ${topRecs.length} ngành xét tuyển thuộc: ${schoolName} (${targetSchool})`}
                     </div>
                     <div style="font-size: 0.78rem; color: #475569; margin-top: 2px;">
-                        Toàn bộ danh sách nguyện vọng dưới đây chỉ gợi ý các ngành của riêng trường <strong>${targetSchool}</strong> theo đúng yêu cầu của bạn.
+                        ${extraRecs.length > 0 ? `Đã bổ sung thêm ${extraRecs.length} ngành cùng lĩnh vực từ các trường đối tác tương đương để bạn luôn nhận đủ 10 nguyện vọng Tỷ Lệ Vàng.` : `Toàn bộ danh sách nguyện vọng dưới đây ưu tiên tối đa các ngành của riêng trường <strong>${targetSchool}</strong> theo đúng nguyện vọng của bạn.`}
                     </div>
                 </div>
             </div>

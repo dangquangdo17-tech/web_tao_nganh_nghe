@@ -69,14 +69,41 @@ def synthesizer_node(state: CounselorState) -> Dict[str, Any]:
         university_code=target_school
     )
 
-    # Nếu người dùng chọn trường cụ thể mà lọc theo category bị rỗng, bỏ lọc category để lấy toàn bộ ngành của trường đó
-    if target_school and not benchmarks:
-        benchmarks = DatabaseManager.search_benchmarks(
+    # Nếu người dùng chọn trường cụ thể mà số lượng ngành khớp ít hơn 8, nới lỏng category để lấy toàn bộ ngành của trường đó
+    if target_school and len(benchmarks) < 8:
+        expanded_school_benchmarks = DatabaseManager.search_benchmarks(
             combinations=combo_names,
             min_score=10.0,
             max_score=45.0,
             university_code=target_school
         )
+        existing_ids = {b["benchmark_id"] for b in benchmarks}
+        for eb in expanded_school_benchmarks:
+            if eb["benchmark_id"] not in existing_ids:
+                benchmarks.append(eb)
+                existing_ids.add(eb["benchmark_id"])
+
+    # Đánh dấu các ngành chính thức thuộc trường mục tiêu
+    for b in benchmarks:
+        b["is_supplementary"] = False
+
+    # Nếu trường mục tiêu có ít hơn 10 ngành, chuẩn bị thêm các ngành cùng phân khúc để luôn đủ 10 nguyện vọng Tỷ Lệ Vàng
+    if target_school and len(benchmarks) < 10:
+        general_benchmarks = DatabaseManager.search_benchmarks(
+            combinations=combo_names,
+            min_score=10.0,
+            max_score=45.0,
+            region=state.target_region,
+            category=query_category,
+            tuition_level=target_tuition
+        )
+        current_b_ids = {b["benchmark_id"] for b in benchmarks}
+        for gb in general_benchmarks:
+            if gb["benchmark_id"] not in current_b_ids:
+                gb_copy = dict(gb)
+                gb_copy["is_supplementary"] = True
+                benchmarks.append(gb_copy)
+                current_b_ids.add(gb["benchmark_id"])
 
     safety_list = []
     target_list = []
@@ -219,7 +246,8 @@ def synthesizer_node(state: CounselorState) -> Dict[str, Any]:
             "sub_criteria": b["sub_criteria"],
             "career_prospects": b["career_prospects"],
             "career_guidance": career_info,
-            "ai_explanation": ai_exp
+            "ai_explanation": ai_exp,
+            "is_supplementary": b.get("is_supplementary", False)
         }
 
         # Phân loại vào 3 nhóm
@@ -230,10 +258,10 @@ def synthesizer_node(state: CounselorState) -> Dict[str, Any]:
         else:
             reach_list.append(entry)
 
-    # Sắp xếp từng nhóm theo overall_fit_index giảm dần
-    safety_list.sort(key=lambda x: x["overall_fit_index"], reverse=True)
-    target_list.sort(key=lambda x: x["overall_fit_index"], reverse=True)
-    reach_list.sort(key=lambda x: x["overall_fit_index"], reverse=True)
+    # Ưu tiên các ngành của trường mục tiêu lên trước các ngành gợi ý mở rộng, sau đó sắp xếp theo overall_fit_index
+    safety_list.sort(key=lambda x: (not x.get("is_supplementary", False), x["overall_fit_index"]), reverse=True)
+    target_list.sort(key=lambda x: (not x.get("is_supplementary", False), x["overall_fit_index"]), reverse=True)
+    reach_list.sort(key=lambda x: (not x.get("is_supplementary", False), x["overall_fit_index"]), reverse=True)
 
     # =========================================================================
     # CHIẾN LƯỢC TỶ LỆ VÀNG (20% Thử thách - 50% Phù hợp - 30% An toàn)
@@ -245,7 +273,10 @@ def synthesizer_node(state: CounselorState) -> Dict[str, Any]:
     def add_rec(cand, role):
         cand_key = f"{cand['university_code']}_{cand['major_code']}_{cand['combination_code']}"
         if cand_key not in used_keys:
-            top_recommendations.append({**cand, "strategy_role": role})
+            final_role = role
+            if cand.get("is_supplementary"):
+                final_role = f"Nguyện vọng {len(top_recommendations)+1} (Gợi ý mở rộng cùng phân khúc)"
+            top_recommendations.append({**cand, "strategy_role": final_role})
             used_keys.add(cand_key)
             return True
         return False
