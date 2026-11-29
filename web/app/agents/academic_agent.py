@@ -17,19 +17,23 @@ class AcademicAgent:
         "C00": ["Ngữ văn", "Lịch sử", "Địa lý"],
         "D01": ["Toán", "Ngữ văn", "Tiếng Anh"],
         "D07": ["Toán", "Hóa học", "Tiếng Anh"],
+        "D14": ["Ngữ văn", "Lịch sử", "Tiếng Anh"],
+        "C01": ["Ngữ văn", "Toán", "Vật lý"],
+        "C02": ["Ngữ văn", "Toán", "Hóa học"],
+        "D08": ["Toán", "Sinh học", "Tiếng Anh"],
         "A02": ["Toán", "Vật lý", "Sinh học"]
     }
 
     # Bí danh môn học phòng trường hợp người dùng nhập tên rút gọn
     ALIAS_MAP = {
         "toan": "Toán", "toán": "Toán", "math": "Toán",
-        "ly": "Vật lý", "lý": "Vật lý", "vat ly": "Vật lý", "vật lý": "Vật lý", "physics": "Vật lý",
+        "ly": "Vật lý", "lý": "Vật lý", "vat ly": "Vật lý", "vật lý": "Vật lý", "vat li": "Vật lý", "vật lí": "Vật lý", "physics": "Vật lý",
         "hoa": "Hóa học", "hóa": "Hóa học", "hoa hoc": "Hóa học", "hóa học": "Hóa học", "chemistry": "Hóa học",
         "van": "Ngữ văn", "văn": "Ngữ văn", "ngu van": "Ngữ văn", "ngữ văn": "Ngữ văn", "literature": "Ngữ văn",
         "anh": "Tiếng Anh", "tieng anh": "Tiếng Anh", "tiếng anh": "Tiếng Anh", "english": "Tiếng Anh",
         "sinh": "Sinh học", "sinh hoc": "Sinh học", "biology": "Sinh học",
         "su": "Lịch sử", "sử": "Lịch sử", "lich su": "Lịch sử", "history": "Lịch sử",
-        "dia": "Địa lý", "địa": "Địa lý", "dia ly": "Địa lý", "geography": "Địa lý"
+        "dia": "Địa lý", "địa": "Địa lý", "dia ly": "Địa lý", "địa lý": "Địa lý", "dia li": "Địa lý", "địa lí": "Địa lý", "geography": "Địa lý"
     }
 
     @classmethod

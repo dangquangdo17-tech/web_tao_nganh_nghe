@@ -44,14 +44,9 @@ def synthesizer_node(state: CounselorState) -> Dict[str, Any]:
 
     # Xác định bộ lọc Category thông minh
     query_category = state.target_category
-    if query_category and query_category != "Tất cả":
-        if top_matches and top_matches[0]["similarity_score"] >= 0.25:
-            top_primary_cat = top_matches[0]["category"]
-            if top_primary_cat != query_category:
-                query_category = None
-
-    if query_category == "Tất cả":
+    if query_category == "Tất cả" or not query_category:
         query_category = None
+    # Nếu người dùng đã chọn rõ category (ví dụ "Khoa học Giáo dục"), luôn tôn trọng lựa chọn đó!
 
     # Truy vấn cơ sở dữ liệu điểm chuẩn (hỗ trợ lọc theo trường mục tiêu, vùng và học phí)
     target_school = getattr(state, "target_school", None)

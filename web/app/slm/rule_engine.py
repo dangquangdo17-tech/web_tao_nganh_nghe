@@ -37,8 +37,24 @@ class AdmissionRuleEngine:
     AREA_MAP = {
         "KV1": 0.75,
         "KV2-NT": 0.5,
+        "KV2-NT": 0.5,
         "KV2": 0.25,
         "KV3": 0.0
+    }
+
+    SUBJECT_ALIAS_MAP = {
+        "toan": "Toán", "toán": "Toán", "math": "Toán", "môn toán": "Toán",
+        "ly": "Vật lý", "lý": "Vật lý", "vat ly": "Vật lý", "vật lý": "Vật lý", "vat li": "Vật lý", "vật lí": "Vật lý", "physics": "Vật lý",
+        "hoa": "Hóa học", "hóa": "Hóa học", "hoa hoc": "Hóa học", "hóa học": "Hóa học", "chemistry": "Hóa học",
+        "van": "Ngữ văn", "văn": "Ngữ văn", "ngu van": "Ngữ văn", "ngữ văn": "Ngữ văn", "literature": "Ngữ văn",
+        "anh": "Tiếng Anh", "tieng anh": "Tiếng Anh", "tiếng anh": "Tiếng Anh", "english": "Tiếng Anh", "ngoai ngu": "Tiếng Anh", "ngoại ngữ": "Tiếng Anh",
+        "sinh": "Sinh học", "sinh hoc": "Sinh học", "sinh học": "Sinh học", "biology": "Sinh học",
+        "su": "Lịch sử", "sử": "Lịch sử", "lich su": "Lịch sử", "lịch sử": "Lịch sử", "history": "Lịch sử",
+        "dia": "Địa lý", "địa": "Địa lý", "dia ly": "Địa lý", "địa lý": "Địa lý", "dia li": "Địa lý", "địa lí": "Địa lý", "geography": "Địa lý",
+        "tin": "Tin học", "tin hoc": "Tin học", "tin học": "Tin học", "it": "Tin học",
+        "gdcd": "Giáo dục công dân", "giao duc cong dan": "Giáo dục công dân", "giáo dục công dân": "Giáo dục công dân",
+        "khtn": "Khoa học tự nhiên", "khoa hoc tu nhien": "Khoa học tự nhiên", "khoa học tự nhiên": "Khoa học tự nhiên",
+        "khxh": "Khoa học xã hội", "khoa hoc xa hoi": "Khoa học xã hội", "khoa học xã hội": "Khoa học xã hội",
     }
 
     @classmethod
@@ -352,6 +368,15 @@ class AdmissionRuleEngine:
         # -------------------------------------------------------------
         # BƯỚC 1: QUY ĐỔI CHỨNG CHỈ & ĐIỂM MÔN
         # -------------------------------------------------------------
+        std_scores = {}
+        for k, v in (exam_scores or {}).items():
+            k_clean = str(k).lower().strip()
+            std_k = cls.SUBJECT_ALIAS_MAP.get(k_clean, k)
+            try:
+                std_scores[std_k] = float(v)
+            except (ValueError, TypeError):
+                continue
+
         combo_subjects = cls.get_combo_subjects(combination_code)
         subject_scores_raw = {}
         subject_scores_effective = {}
@@ -359,7 +384,7 @@ class AdmissionRuleEngine:
         ielts_converted_value = 0.0
 
         for subj in combo_subjects:
-            score = exam_scores.get(subj, 0.0)
+            score = std_scores.get(subj, 0.0)
             subject_scores_raw[subj] = score
 
             # Kiểm tra thay thế môn Tiếng Anh bằng IELTS

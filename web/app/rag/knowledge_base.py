@@ -175,12 +175,32 @@ Cơ hội nghề nghiệp: E-Commerce Specialist, Quản lý sàn TMĐT (Shopee,
     {
         "code": "EDU-PED",
         "name": "Sư phạm & Khoa học Giáo dục (Pedagogy & Education)",
-        "category": "Xã hội & Nhân văn",
+        "category": "Khoa học Giáo dục",
         "holland": "SAE",
-        "keywords": ["sư phạm", "giáo viên", "giảng dạy", "dạy học", "giáo dục", "học sinh", "truyền cảm hứng", "nhà trường"],
-        "content": """Ngành Sư phạm đào tạo nghiệp vụ giảng dạy chuyên sâu các môn học, tâm lý giáo dục học sinh, phương pháp sư phạm hiện đại và ứng dụng công nghệ giáo dục (EdTech).
-Đòi hỏi sự kiên nhẫn, lòng yêu trẻ, kỹ năng truyền đạt lôi cuốn, giọng nói truyền cảm và chuẩn mực đạo đức nhà giáo. Được nhà nước hỗ trợ học phí và sinh hoạt phí theo Nghị định 116.
-Cơ hội nghề nghiệp: Giáo viên trường công/tư thục chất lượng cao, Chuyên gia phát triển chương trình EdTech, Giảng viên đại học."""
+        "keywords": ["sư phạm", "giáo viên", "giảng dạy", "dạy học", "giáo dục", "học sinh", "truyền cảm hứng", "nhà trường", "sư phạm toán", "sư phạm văn", "sư phạm anh", "tiểu học", "mầm non"],
+        "content": """Ngành Sư phạm đào tạo nghiệp vụ giảng dạy chuyên sâu các môn học Toán, Lý, Hóa, Văn, Sử, Địa, Ngoại ngữ, Tiểu học, Mầm non, tâm lý học sinh và phương pháp giáo dục hiện đại.
+Đòi hỏi sự kiên nhẫn, lòng yêu nghề, kỹ năng truyền đạt lôi cuốn, giọng nói truyền cảm và chuẩn mực đạo đức nhà giáo. Được nhà nước hỗ trợ 100% học phí và cấp sinh hoạt phí 3.63 triệu/tháng theo Nghị định 116.
+Cơ hội nghề nghiệp: Giáo viên trường công lập/tư thục chất lượng cao, Chuyên gia phát triển chương trình EdTech, Cán bộ quản lý giáo dục."""
+    },
+    {
+        "code": "7140247",
+        "name": "Sư phạm Khoa học Tự nhiên & STEM (Natural Science & STEM Education)",
+        "category": "Khoa học Giáo dục",
+        "holland": "SIR",
+        "keywords": ["sư phạm tự nhiên", "khoa học tự nhiên", "khtn", "stem", "sư phạm toán", "sư phạm vật lý", "sư phạm hóa học", "sư phạm sinh học", "giáo viên stem"],
+        "content": """Đào tạo giáo viên dạy môn Khoa học Tự nhiên tích hợp (Vật lý - Hóa học - Sinh học) cấp THCS và các môn STEM/STEAM theo chương trình giáo dục phổ thông GDPT mới.
+Nhu cầu tuyển dụng giáo viên KHTN và STEM hiện đang rất lớn ở tất cả 63 tỉnh thành. Học sinh được miễn học phí và trợ cấp sinh hoạt theo Nghị định 116.
+Cơ hội nghề nghiệp: Giáo viên KHTN THCS, Giáo viên bộ môn Lý - Hóa - Sinh, Huấn luyện viên STEM học đường."""
+    },
+    {
+        "code": "7140218",
+        "name": "Sư phạm Khoa học Xã hội (Lịch sử, Địa lý, Ngữ văn & GDCD)",
+        "category": "Khoa học Giáo dục",
+        "holland": "SAI",
+        "keywords": ["sư phạm sử", "sư phạm địa", "sư phạm văn", "sư phạm gdcd", "lịch sử địa lý", "giáo dục công dân", "kinh tế pháp luật", "giáo viên văn"],
+        "content": """Đào tạo giáo viên giảng dạy các môn Khoa học Xã hội: Ngữ văn, Lịch sử, Địa lý, Lịch sử - Địa lý tích hợp THCS và Giáo dục Kinh tế & Pháp luật THPT.
+Bồi dưỡng tình yêu quê hương đất nước, năng lực thấu hiểu tâm lý, khả năng kể chuyện và tư duy phản biện xã hội sâu sắc.
+Cơ hội nghề nghiệp: Giáo viên THCS/THPT, Chuyên viên giáo dục văn hóa - lịch sử, Nghiên cứu viên giáo dục."""
     },
     {
         "code": "LAW-INT",
