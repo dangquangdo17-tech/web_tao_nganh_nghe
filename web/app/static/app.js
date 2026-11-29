@@ -3546,6 +3546,27 @@ function scrollToCareerTools(event) {
     }
 }
 
+// Chuyển đổi giữa chế độ xem Thanh Công Cụ Nhanh (Pill Bar) và Xem Theo 2 Nhóm
+function toggleCareerToolsViewMode() {
+    const quickBar = document.getElementById("tools-quick-bar");
+    const groupedView = document.getElementById("tools-grouped-view");
+    const btn = document.getElementById("btn-toggle-tools-view");
+    if (!quickBar || !groupedView) return;
+
+    const isShowingGrouped = !groupedView.classList.contains("hidden");
+    if (isShowingGrouped) {
+        // Chuyển về thanh gọn 1 dòng
+        groupedView.classList.add("hidden");
+        quickBar.classList.remove("hidden");
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-table-columns"></i> <span id="tools-view-mode-label">Xem theo 2 nhóm</span>';
+    } else {
+        // Chuyển sang xem 2 nhóm trực quan
+        quickBar.classList.add("hidden");
+        groupedView.classList.remove("hidden");
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-bars-staggered"></i> <span id="tools-view-mode-label">Xem thanh gọn</span>';
+    }
+}
+
 // =========================================================================
 // THẨM ĐỊNH & PHỎNG VẤN CHUYÊN SÂU THEO TRƯỜNG ĐẠI HỌC MƠ ƯỚC
 // =========================================================================

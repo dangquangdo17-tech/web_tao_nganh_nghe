@@ -736,79 +736,122 @@
                     </div>
                 </div>
 
-                <!-- Bộ 6 Công Cụ Đột Phá Hướng Nghiệp & Chiến Lược Toàn Diện -->
+                <!-- Góc Khám Phá Nghề Nghiệp & Gia Đình (Bộ 6 Công Cụ Tinh Gọn) -->
                 <div id="feature-hub" class="career-tools-toolbar mb-4">
                     <div class="career-tools-header" onclick="toggleHelperBox('feature-hub')" title="Bấm để đóng / mở khung này">
                         <div style="flex: 1;">
                             <div class="career-tools-title">
                                 <i class="fa-solid fa-wand-magic-sparkles text-warning"></i>
-                                <span>Bộ 6 Công Cụ Đột Phá Hướng Nghiệp & Chiến Lược Toàn Diện</span>
+                                <span>Góc Khám Phá Chuyên Sâu Về Nghề & Gia Đình</span>
+                                <span class="badge-tools-count">6 công cụ hữu ích</span>
                             </div>
-                            <p class="career-tools-sub">Khám phá chi tiết thực tế nghề nghiệp, cây kỹ năng 4 năm, rủi ro AI, tính điểm hoàn vốn học phí và lập báo cáo gửi Phụ huynh:</p>
+                            <p class="career-tools-sub">Hiểu thực tế làm nghề, lộ trình học 4 năm, rủi ro AI, dự toán học phí và gửi báo cáo cho Bố Mẹ:</p>
                         </div>
                         <div class="header-action-btns" onclick="event.stopPropagation()">
+                            <button type="button" class="btn-view-toggle" id="btn-toggle-tools-view" onclick="toggleCareerToolsViewMode()" title="Chuyển giữa xem dạng thanh gọn và xem theo 2 nhóm">
+                                <i class="fa-solid fa-table-columns"></i> <span id="tools-view-mode-label">Xem theo 2 nhóm</span>
+                            </button>
                             <button type="button" class="btn-collapse-toggle" onclick="toggleHelperBox('feature-hub')" title="Đóng / mở khung này">
                                 <i class="fa-solid fa-chevron-up"></i> <span>Thu gọn</span>
                             </button>
                         </div>
                     </div>
+
+                    <!-- Hidden badge count để đồng bộ code JS nếu cần -->
+                    <span id="wishlist-badge-count" style="display: none;">0</span>
+
                     <div class="collapsible-body" id="career-tools-body">
-                        <div class="career-tools-grid">
-                            <button type="button" class="btn-career-tool" onclick="openRealityCheckModal()">
-                                <div class="tool-icon icon-reality"><i class="fa-solid fa-masks-theater"></i></div>
-                                <div class="tool-info">
-                                    <strong>Một Ngày Làm Nghề (Reality Check)</strong>
-                                    <small>Phân rã % thời gian, áp lực & Case-study</small>
-                                </div>
+                        <!-- CHẾ ĐỘ 1: THANH CÔNG CỤ NHANH (QUICK CHIPS) - Mặc định thanh mảnh, không che khuất kết quả -->
+                        <div id="tools-quick-bar" class="tools-quick-bar">
+                            <button type="button" class="quick-chip-btn chip-reality" onclick="openRealityCheckModal()" title="Xem nghề này hằng ngày làm gì, có áp lực không?">
+                                <i class="fa-solid fa-masks-theater text-warning"></i>
+                                <span>Thực tế 1 ngày làm việc</span>
                             </button>
+                            <button type="button" class="quick-chip-btn chip-ai" onclick="openAiImpactModal()" title="Nghề có an toàn trước làn sóng AI trong 5-10 năm tới?">
+                                <i class="fa-solid fa-robot text-danger"></i>
+                                <span>Nguy cơ bị AI thay thế?</span>
+                            </button>
+                            <button type="button" class="quick-chip-btn chip-reverse" onclick="openReverseCareerModal()" title="Vào đại học cần học những môn gì để ra trường làm được nghề?">
+                                <i class="fa-solid fa-sitemap text-primary"></i>
+                                <span>Lộ trình học 4 năm</span>
+                            </button>
+                            <button type="button" class="quick-chip-btn chip-roi" onclick="openRoiCalculatorModal()" title="Tổng học phí 4 năm bao nhiêu & bao lâu đi làm bù lại?">
+                                <i class="fa-solid fa-calculator text-success"></i>
+                                <span>Học phí & Hoàn vốn</span>
+                            </button>
+                            <button type="button" class="quick-chip-btn chip-parent" onclick="openParentAlignmentModal()" title="Báo cáo tóm tắt để bố mẹ yên tâm ủng hộ ước mơ">
+                                <i class="fa-solid fa-people-roof text-info"></i>
+                                <span>Tâm sự & Gửi Bố Mẹ</span>
+                            </button>
+                            <button type="button" class="quick-chip-btn chip-compare" onclick="openCompareModal()" title="Đặt lên bàn cân 2 ngành bạn đang phân vân">
+                                <i class="fa-solid fa-scale-balanced text-secondary"></i>
+                                <span>So sánh 2 ngành</span>
+                            </button>
+                        </div>
 
-                            <button type="button" class="btn-career-tool" onclick="openReverseCareerModal()">
-                                <div class="tool-icon"><i class="fa-solid fa-sitemap"></i></div>
-                                <div class="tool-info">
-                                    <strong>Đi Từ Nghề Ngược Về Ngành</strong>
-                                    <small>Sơ đồ cây kỹ năng & Lộ trình 4 năm</small>
+                        <!-- CHẾ ĐỘ 2: PHÂN THEO 2 NHÓM RÕ RÀNG (GROUPED VIEW) -->
+                        <div id="tools-grouped-view" class="tools-grouped-grid hidden">
+                            <!-- Cụm 1: Hiểu Đúng Về Nghề & Tương Lai -->
+                            <div class="tools-group-box group-career">
+                                <div class="tools-group-header">
+                                    <i class="fa-solid fa-compass text-primary"></i>
+                                    <strong>1. Hiểu Thực Tế Nghề & Tương Lai</strong>
                                 </div>
-                            </button>
+                                <div class="tools-group-items">
+                                    <button type="button" class="btn-career-tool-new" onclick="openRealityCheckModal()">
+                                        <div class="tool-icon-new icon-reality"><i class="fa-solid fa-masks-theater"></i></div>
+                                        <div class="tool-info-new">
+                                            <strong>Thực tế 1 ngày làm việc</strong>
+                                            <small>Làm những việc gì, có áp lực không?</small>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="btn-career-tool-new" onclick="openAiImpactModal()">
+                                        <div class="tool-icon-new icon-ai"><i class="fa-solid fa-robot"></i></div>
+                                        <div class="tool-info-new">
+                                            <strong>Nghề có bị AI thay thế?</strong>
+                                            <small>Độ an toàn trước làn sóng tự động hóa</small>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="btn-career-tool-new" onclick="openReverseCareerModal()">
+                                        <div class="tool-icon-new icon-reverse"><i class="fa-solid fa-sitemap"></i></div>
+                                        <div class="tool-info-new">
+                                            <strong>Lộ trình học 4 năm đại học</strong>
+                                            <small>Cần học kỹ năng & môn học gì?</small>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
 
-                            <button type="button" class="btn-career-tool" onclick="openAiImpactModal()">
-                                <div class="tool-icon icon-ai"><i class="fa-solid fa-robot"></i></div>
-                                <div class="tool-info">
-                                    <strong>Tác Động AI & Xu Hướng</strong>
-                                    <small>Rủi ro tự động hóa & Ngành trọng điểm</small>
+                            <!-- Cụm 2: Tài Chính & Thuyết Phục Gia Đình -->
+                            <div class="tools-group-box group-finance">
+                                <div class="tools-group-header">
+                                    <i class="fa-solid fa-coins text-warning"></i>
+                                    <strong>2. Học Phí, Thu Nhập & Gia Đình</strong>
                                 </div>
-                            </button>
-
-                            <button type="button" class="btn-career-tool" onclick="openRoiCalculatorModal()">
-                                <div class="tool-icon"><i class="fa-solid fa-calculator"></i></div>
-                                <div class="tool-info">
-                                    <strong>Tính Học Phí & Hoàn Vốn</strong>
-                                    <small>Tra cứu tất cả 44+ trường đại học</small>
+                                <div class="tools-group-items">
+                                    <button type="button" class="btn-career-tool-new" onclick="openRoiCalculatorModal()">
+                                        <div class="tool-icon-new icon-roi"><i class="fa-solid fa-calculator"></i></div>
+                                        <div class="tool-info-new">
+                                            <strong>Học phí & Đi làm hoàn vốn</strong>
+                                            <small>Tổng tiền 4 năm & bao lâu đi làm bù lại?</small>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="btn-career-tool-new" onclick="openParentAlignmentModal()">
+                                        <div class="tool-icon-new icon-parent"><i class="fa-solid fa-people-roof"></i></div>
+                                        <div class="tool-info-new">
+                                            <strong>Tâm sự & Báo cáo gửi Bố Mẹ</strong>
+                                            <small>Báo cáo tóm tắt để bố mẹ yên tâm ủng hộ</small>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="btn-career-tool-new" onclick="openCompareModal()">
+                                        <div class="tool-icon-new icon-compare"><i class="fa-solid fa-scale-balanced"></i></div>
+                                        <div class="tool-info-new">
+                                            <strong>So sánh đối đầu 2 ngành</strong>
+                                            <small>So điểm chuẩn, học phí, cơ hội việc làm</small>
+                                        </div>
+                                    </button>
                                 </div>
-                            </button>
-
-                            <button type="button" class="btn-career-tool" onclick="openParentAlignmentModal()">
-                                <div class="tool-icon"><i class="fa-solid fa-people-roof"></i></div>
-                                <div class="tool-info">
-                                    <strong>Đồng Thuận Gia Đình</strong>
-                                    <small>Khảo sát & Báo cáo gửi Phụ huynh</small>
-                                </div>
-                            </button>
-
-                            <button type="button" class="btn-career-tool" onclick="openCompareModal()">
-                                <div class="tool-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-                                <div class="tool-info">
-                                    <strong>So Sánh Đối Đầu 2 Ngành</strong>
-                                    <small>Điểm chuẩn, học phí, rủi ro AI</small>
-                                </div>
-                            </button>
-
-                            <button type="button" class="btn-career-tool" onclick="openWishlistDrawer()">
-                                <div class="tool-icon tool-icon-heart"><i class="fa-solid fa-heart"></i></div>
-                                <div class="tool-info">
-                                    <strong>Tủ Nguyện Vọng (<span id="wishlist-badge-count">0</span>)</strong>
-                                    <small>Lưu & theo dõi chỉ tiêu tuyển sinh</small>
-                                </div>
-                            </button>
+                            </div>
                         </div>
                     </div>
                 </div>
