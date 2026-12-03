@@ -1249,6 +1249,7 @@ def calculate_education_roi(
         "DUE": {"name": "Trường ĐH Kinh tế - ĐH Đà Nẵng", "standard": 24.0, "high_quality": 36.0, "international": 55.0, "city": "Đà Nẵng", "years": 4.0},
         "HMED": {"name": "Trường ĐH Y Dược - ĐH Huế", "standard": 40.0, "high_quality": 52.0, "international": 70.0, "city": "Thừa Thiên Huế", "years": 6.0},
         "UTE_DN": {"name": "Trường ĐH Sư phạm Kỹ thuật - ĐH Đà Nẵng", "standard": 22.0, "high_quality": 32.0, "international": 45.0, "city": "Đà Nẵng", "years": 4.0},
+        "DAU": {"name": "Trường Đại học Kiến trúc Đà Nẵng", "standard": 26.0, "high_quality": 36.0, "international": 50.0, "city": "Đà Nẵng", "years": 4.5},
         "HUL": {"name": "Trường ĐH Ngoại ngữ - ĐH Huế", "standard": 20.0, "high_quality": 30.0, "international": 45.0, "city": "Thừa Thiên Huế", "years": 4.0},
         "HUAF": {"name": "Trường ĐH Nông Lâm - ĐH Huế", "standard": 18.0, "high_quality": 28.0, "international": 40.0, "city": "Thừa Thiên Huế", "years": 4.5},
         "NTU": {"name": "Trường Đại học Nha Trang", "standard": 20.0, "high_quality": 30.0, "international": 45.0, "city": "Khánh Hòa", "years": 4.0},

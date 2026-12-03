@@ -2830,6 +2830,7 @@ const ALL_UNIVERSITIES_DATA = [
     { code: "VINH", name: "Trường Đại học Vinh", region: "Miền Trung", base_tuition: 20 },
     { code: "QNU", name: "Trường Đại học Quy Nhơn", region: "Miền Trung", base_tuition: 18 },
     { code: "UTE_DN", name: "Trường ĐH Sư phạm Kỹ thuật - ĐH Đà Nẵng", region: "Miền Trung", base_tuition: 22 },
+    { code: "DAU", name: "Trường Đại học Kiến trúc Đà Nẵng", region: "Miền Trung", base_tuition: 26 },
     { code: "HCMUT", name: "Trường ĐH Bách khoa - ĐHQG-HCM", region: "Miền Nam", base_tuition: 35 },
     { code: "HCMUE", name: "Trường Đại học Sư phạm TP. Hồ Chí Minh", region: "Miền Nam", base_tuition: 0 },
     { code: "SGU", name: "Trường Đại học Sài Gòn", region: "Miền Nam", base_tuition: 20 },
@@ -3972,6 +3973,14 @@ const SCHOOL_METADATA = {
         desc: "Đào tạo kiến trúc sư, thiết kế nội thất, mỹ thuật công nghiệp hàng đầu phía Nam.",
         methods: "Điểm thi THPT + Điểm thi Vẽ MT / Hình họa",
         focusInputs: [],
+        defaultKhoi: "A00"
+    },
+    DAU: {
+        code: "DAU", name: "Trường Đại học Kiến trúc Đà Nẵng", logo: "🏗️", region: "Đà Nẵng (Miền Trung)", type: "Tư thục",
+        tuition: "22 - 32 tr/năm", website: "https://dau.edu.vn",
+        desc: "Cơ sở đào tạo Kiến trúc, Thiết kế và Xây dựng trọng điểm khu vực miền Trung - Tây Nguyên.",
+        methods: "Điểm thi THPT + Học bạ + Thi Vẽ Năng khiếu",
+        focusInputs: ["gpa"],
         defaultKhoi: "A00"
     },
     TDTU: {

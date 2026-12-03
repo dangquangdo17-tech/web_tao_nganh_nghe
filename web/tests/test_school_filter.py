@@ -68,8 +68,27 @@ def test_target_school_filter():
         assert r["university_code"] == "HCMUE", f"Strict mode violated: expected HCMUE but got {r['university_code']}!"
     print("==> HCMUE PASS: 100% các ngành gợi ý đều thuộc HCMUE, không hề có trường khác! ✓")
 
-    # 4. Test với target_school = 'ALL' (Gợi ý mở rộng toàn quốc)
-    print("\n--- 4. Kiểm tra với target_school = 'ALL' ---")
+    # 4. Test với các trường Kiến trúc: UAH, HAU, DAU
+    for arch_code, arch_name in [("UAH", "ĐH Kiến trúc TP.HCM"), ("HAU", "ĐH Kiến trúc Hà Nội"), ("DAU", "ĐH Kiến trúc Đà Nẵng")]:
+        print(f"\n--- 4. Kiểm tra với target_school = '{arch_code}' ({arch_name}) ---")
+        payload_arch = {
+            "exam_scores": {"Toán": 9.0, "Vật lý": 8.0, "Hóa học": 7.5, "Ngữ văn": 9.0, "Tiếng Anh": 9.5},
+            "target_school": arch_code,
+            "user_interest": "Em muốn học kiến trúc, thiết kế nội thất, thiết kế đồ họa hoặc xây dựng"
+        }
+        res_arch = client.post("/api/consult", json=payload_arch)
+        assert res_arch.status_code == 200
+        data_arch = res_arch.json()["data"]
+        all_arch = data_arch["safety_majors"] + data_arch["target_majors"] + data_arch["reach_majors"]
+        unique_majors = {r["major_code"] for r in all_arch}
+        print(f"  + Tổng số ngành khác nhau cho {arch_code}: {len(unique_majors)} (Tổng tổ hợp: {len(all_arch)})")
+        assert len(unique_majors) >= 10, f"Expected >= 10 majors for {arch_code}, got {len(unique_majors)}"
+        for r in all_arch:
+            assert r["university_code"] == arch_code, f"Strict mode violated: expected {arch_code} but got {r['university_code']}!"
+        print(f"==> {arch_code} PASS: Có {len(unique_majors)} ngành và 100% thuộc {arch_code}! ✓")
+
+    # 5. Test với target_school = 'ALL' (Gợi ý mở rộng toàn quốc)
+    print("\n--- 5. Kiểm tra với target_school = 'ALL' ---")
     payload_all = {
         "exam_scores": {"Toán": 8.0, "Vật lý": 7.5, "Hóa học": 7.5, "Ngữ văn": 7.0, "Tiếng Anh": 8.0},
         "target_school": "ALL",
