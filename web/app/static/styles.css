@@ -7433,6 +7433,311 @@ table.data-table tr:hover {
     color: #0f172a;
 }
 
+/* =========================================================================
+   COMPREHENSIVE MOBILE & TABLET RESPONSIVE OPTIMIZATION (v5.3)
+   Covers Tablets (<= 1024px), Smartphones (<= 768px), Small Phones (<= 480px)
+   ========================================================================= */
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.compare-table-container,
+.tier-table-container,
+.table-responsive,
+.roi-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- 1. TABLET BREAKPOINT (iPad, Galaxy Tab: <= 1024px) --- */
+@media (max-width: 1024px) {
+    .nav-container,
+    .main-container,
+    .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .brand-subtitle {
+        display: none;
+    }
+
+    .grid-3-cols {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.9rem;
+    }
+
+    .scores-grid,
+    .subject-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.75rem;
+    }
+
+    .charts-grid,
+    .dashboard-charts-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .tools-2group-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-content,
+    .modal-box,
+    .modal-dialog {
+        width: 92vw !important;
+        max-width: 92vw !important;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .school-spotlight-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
+
+/* --- 2. SMARTPHONE BREAKPOINT (iPhone, Android: <= 768px) --- */
+@media (max-width: 768px) {
+    /* Prevent iOS Safari auto-zoom on input tap */
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    .nav-container {
+        padding: 0.65rem 0.9rem;
+        gap: 0.5rem;
+    }
+
+    .nav-left {
+        gap: 0.5rem;
+        min-width: 0;
+    }
+
+    .brand-title {
+        font-size: 1.05rem !important;
+        white-space: nowrap;
+    }
+
+    .nav-right {
+        gap: 0.4rem;
+    }
+
+    .status-badge {
+        display: none !important;
+    }
+
+    .btn-nav-guide span,
+    .btn-nav-wishlist span.wishlist-label {
+        display: none;
+    }
+
+    .left-nav-dropdown {
+        width: calc(100vw - 1.5rem) !important;
+        max-width: 340px;
+        left: 0 !important;
+    }
+
+    .main-container,
+    .container {
+        padding: 0.9rem 0.75rem !important;
+    }
+
+    .card-section {
+        padding: 1.15rem 0.95rem !important;
+        border-radius: 14px;
+    }
+
+    .section-header-with-action,
+    .card-header-flex,
+    .roadmap-header-row,
+    .career-tools-header,
+    .chart-card-header {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.75rem !important;
+    }
+
+    .header-action-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .btn-export-pdf,
+    .btn-clear-school-filter,
+    .btn-primary.btn-large {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .grid-2-cols,
+    .grid-3-cols,
+    .alignment-survey-grid,
+    .compare-selectors-row,
+    .roadmap-details-grid,
+    .eval-summary-grid,
+    .tiers-summary-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+    }
+
+    .scores-grid,
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.65rem !important;
+    }
+
+    /* Quick search & target school banner */
+    .roadmap-school-filter-banner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 0.85rem !important;
+    }
+
+    .major-search-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.65rem 0.8rem;
+        gap: 0.5rem;
+    }
+
+    .major-search-box {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .major-search-badge {
+        align-self: flex-start;
+        font-size: 0.78rem;
+    }
+
+    /* Quick chips toolbar: clean 2-column tap targets on mobile */
+    .tools-quick-bar {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.5rem !important;
+    }
+
+    .quick-chip-btn {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        padding: 0.55rem 0.65rem !important;
+        font-size: 0.78rem !important;
+        min-height: 42px;
+    }
+
+    /* Roadmap Cards */
+    .roadmap-main-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.85rem !important;
+    }
+
+    .roadmap-left {
+        align-items: flex-start !important;
+    }
+
+    .roadmap-right {
+        width: 100% !important;
+        border-top: 1px dashed #e2e8f0;
+        padding-top: 0.75rem;
+        align-items: flex-start !important;
+        text-align: left !important;
+    }
+
+    .roadmap-major {
+        font-size: 1rem !important;
+    }
+
+    /* Scrollable Tier Tabs */
+    .tier-tabs-header {
+        display: flex !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.45rem;
+        padding-bottom: 0.35rem;
+    }
+
+    .tier-tab-btn,
+    .btn-tier-tab {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        font-size: 0.82rem !important;
+        padding: 0.5rem 0.8rem !important;
+    }
+
+    /* Modals & Drawers */
+    .modal-content,
+    .modal-box,
+    .modal-dialog {
+        width: 96vw !important;
+        max-width: 96vw !important;
+        max-height: 90vh !important;
+        padding: 1rem 0.9rem !important;
+        margin: 0 auto !important;
+        border-radius: 14px !important;
+    }
+
+    .chatbot-window {
+        width: calc(100vw - 1.2rem) !important;
+        right: 0.6rem !important;
+        bottom: 4.5rem !important;
+        max-height: 75vh !important;
+    }
+
+    .chatbot-float-btn {
+        right: 0.85rem !important;
+        bottom: 0.85rem !important;
+    }
+}
+
+/* --- 3. SMALL SMARTPHONES (<= 480px) --- */
+@media (max-width: 480px) {
+    .btn-left-menu span {
+        display: none;
+    }
+
+    .btn-left-menu {
+        padding: 0.45rem 0.65rem !important;
+    }
+
+    .brand-icon {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.95rem !important;
+    }
+
+    .brand-title {
+        font-size: 0.95rem !important;
+    }
+
+    .tools-quick-bar {
+        grid-template-columns: 1fr !important;
+    }
+
+    .roadmap-rank-badge {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.8rem !important;
+    }
+
+    .chart-wrapper {
+        min-height: 220px !important;
+    }
+}
+
+
 
 
 
