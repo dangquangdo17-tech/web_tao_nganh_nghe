@@ -3689,7 +3689,7 @@ const SCHOOL_METADATA = {
     },
     HCMUT: {
         code: "HCMUT", name: "Trường Đại học Bách khoa - ĐHQG-HCM", logo: "⚙️", region: "TP. Hồ Chí Minh (Miền Nam)", type: "Công lập",
-        tuition: "30 - 50 tr/năm", website: "https://mybk.hcmut.edu.vn/tuyensinh",
+        tuition: "30 - 50 tr/năm", website: "https://vnuhcm.edu.vn/ve-dhqg-hcm/truong-dai-hoc-bach-khoa/",
         desc: "Đại học kỹ thuật danh tiếng bậc nhất miền Nam, đào tạo kỹ sư chất lượng cao và năng động.",
         methods: "ĐGNL (APT 75%) + THPT (20%) + Học bạ (5%)",
         focusInputs: ["apt", "gpa"],
