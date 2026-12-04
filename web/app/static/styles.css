@@ -821,6 +821,7 @@ body {
     border: 1px solid #d8b4fe;
     border-radius: 10px;
     padding: 0.85rem;
+    padding-bottom: 3.1rem;
     font-size: 0.92rem;
 }
 
@@ -7510,6 +7511,26 @@ html, body {
     select,
     textarea {
         font-size: 16px !important;
+    }
+
+    /* Fix overlapping purple HyDE button on interest textarea */
+    .textarea-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .textarea-wrapper textarea {
+        min-height: 120px;
+        padding: 0.85rem !important;
+    }
+
+    .hyde-live-badge {
+        position: static !important;
+        width: 100%;
+        text-align: center;
+        padding: 0.55rem 0.85rem !important;
+        font-size: 0.84rem !important;
     }
 
     .nav-container {

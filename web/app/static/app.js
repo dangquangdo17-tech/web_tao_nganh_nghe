@@ -3689,7 +3689,7 @@ const SCHOOL_METADATA = {
     },
     HCMUT: {
         code: "HCMUT", name: "Trường Đại học Bách khoa - ĐHQG-HCM", logo: "⚙️", region: "TP. Hồ Chí Minh (Miền Nam)", type: "Công lập",
-        tuition: "30 - 50 tr/năm", website: "https://hcmut.edu.vn",
+        tuition: "30 - 50 tr/năm", website: "https://mybk.hcmut.edu.vn/tuyensinh",
         desc: "Đại học kỹ thuật danh tiếng bậc nhất miền Nam, đào tạo kỹ sư chất lượng cao và năng động.",
         methods: "ĐGNL (APT 75%) + THPT (20%) + Học bạ (5%)",
         focusInputs: ["apt", "gpa"],
@@ -3801,7 +3801,7 @@ const SCHOOL_METADATA = {
     },
     UEB: {
         code: "UEB", name: "Trường Đại học Kinh tế - ĐHQGHN", logo: "💹", region: "Hà Nội (Miền Bắc)", type: "Công lập",
-        tuition: "42 - 48 tr/năm", website: "https://ueb.edu.vn",
+        tuition: "42 - 48 tr/năm", website: "https://ueb.vnu.edu.vn",
         desc: "Trường kinh tế định hướng nghiên cứu và đào tạo chuẩn quốc tế trực thuộc ĐHQGHN.",
         methods: "THPT + HSA ĐHQGHN + IELTS",
         focusInputs: ["hsa", "ielts"],
