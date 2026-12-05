@@ -862,19 +862,23 @@ function renderRoadmap(topRecs) {
                 </div>
                 <div class="roadmap-right">
                     <div>
-                        <div style="font-size: 0.8rem; color: #64748b;">Điểm chuẩn 2025: <strong>${item.score_2025}đ</strong></div>
-                        <div style="font-size: 0.8rem;">Điểm bạn: <strong>${item.candidate_score}đ</strong> (${item.score_delta >= 0 ? '+' : ''}${item.score_delta}đ)</div>
+                        <div style="font-size: 0.8rem; color: #64748b;">Điểm chuẩn 2025: <strong>${item.score_2025}đ</strong> • Điểm bạn: <strong>${item.candidate_score}đ</strong></div>
+                        <div style="font-size: 0.78rem; margin-top: 2px;">
+                            ${item.score_delta >= 0
+                                ? `<span style="color: #16a34a; font-weight: 700;">✅ Dư +${item.score_delta}đ so với chuẩn</span>`
+                                : `<span style="color: #dc2626; font-weight: 700;">📈 Cần cố gắng thêm +${Math.abs(item.score_delta)}đ</span>`}
+                        </div>
                     </div>
-                    <span class="prob-badge ${badgeClass}"><i class="fa-solid fa-chart-pie"></i> ${item.pass_probability}% Đỗ</span>
+                    <span class="prob-badge ${badgeClass}"><i class="fa-solid fa-chart-pie"></i> Cơ hội đỗ: ${item.pass_probability}%</span>
                     <div style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap;">
-                        <button type="button" class="btn-toggle-wishlist ${isFav ? 'active' : ''}" id="btn-wishlist-${idx}" onclick="toggleWishlistItemFromCard(${idx})">
-                            <i class="fa-${isFav ? 'solid' : 'regular'} fa-bookmark"></i> <span>${isFav ? 'Đã lưu' : 'Lưu NV'}</span>
+                        <button type="button" class="btn-toggle-wishlist ${isFav ? 'active' : ''}" id="btn-wishlist-${idx}" onclick="toggleWishlistItemFromCard(${idx})" title="Lưu vào Tủ Nguyện Vọng cá nhân">
+                            <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i> <span>${isFav ? 'Đã lưu' : 'Lưu lại'}</span>
                         </button>
-                        <button type="button" class="btn-secondary" style="font-size: 0.75rem; padding: 0.28rem 0.5rem;" onclick="openRoiForMajor('${item.university_code}', '${encodeURIComponent(item.major_name)}')">
-                            <i class="fa-solid fa-calculator text-success"></i> ROI
+                        <button type="button" class="btn-secondary" style="font-size: 0.75rem; padding: 0.28rem 0.55rem;" onclick="openRoiForMajor('${item.university_code}', '${encodeURIComponent(item.major_name)}')" title="Tính tổng học phí 4 năm và thời gian hoàn vốn">
+                            <i class="fa-solid fa-calculator text-success"></i> Tiền học &amp; Hoàn vốn
                         </button>
-                        <button type="button" class="btn-toggle-details" onclick="toggleRoadmapDetails(${idx})">
-                            <i class="fa-solid fa-circle-info"></i> <span id="toggle-text-${idx}">Chi tiết</span>
+                        <button type="button" class="btn-toggle-details" onclick="toggleRoadmapDetails(${idx})" title="Xem mô tả nghề nghiệp, mức lương và lộ trình học">
+                            <i class="fa-solid fa-briefcase"></i> <span id="toggle-text-${idx}">Xem nghề này</span>
                         </button>
                     </div>
                 </div>
@@ -5080,6 +5084,31 @@ window.resetAllScoresToZero = function () {
 document.addEventListener("DOMContentLoaded", () => {
     attachSmartScoreFormatters();
 });
+
+// =========================================================================
+// WELCOME GATE & MINDMAP GUIDE MODAL CONTROLS (v5.7)
+// =========================================================================
+window.enterInterviewForm = function () {
+    const gate = document.getElementById("welcome-gate-overlay");
+    if (gate) gate.classList.add("hidden");
+    const guideModal = document.getElementById("mindmap-guide-modal");
+    if (guideModal) guideModal.classList.add("hidden");
+    const advisor = document.getElementById("advisor-section");
+    if (advisor) {
+        advisor.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+};
+
+window.openMindmapGuideModal = function () {
+    const modal = document.getElementById("mindmap-guide-modal");
+    if (modal) modal.classList.remove("hidden");
+};
+
+window.closeMindmapGuideModal = function () {
+    const modal = document.getElementById("mindmap-guide-modal");
+    if (modal) modal.classList.add("hidden");
+};
+
 
 
 

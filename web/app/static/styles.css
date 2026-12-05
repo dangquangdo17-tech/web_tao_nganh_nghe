@@ -7823,6 +7823,262 @@ html, body {
     line-height: 1.2;
 }
 
+/* =========================================================================
+   WELCOME GATE (2 CARDS) & VISUAL MINDMAP GUIDE MODAL (v5.7)
+   ========================================================================= */
+.welcome-gate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.76);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.25s ease;
+}
+
+.welcome-gate-overlay.hidden {
+    display: none !important;
+}
+
+.welcome-gate-card {
+    background: #ffffff;
+    border-radius: 20px;
+    max-width: 720px;
+    width: 100%;
+    padding: 2rem 1.75rem;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    border: 1px solid #e2e8f0;
+}
+
+.welcome-gate-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+}
+
+.welcome-gate-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 0.4rem 0;
+}
+
+.welcome-gate-sub {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin: 0 0 1.5rem 0;
+}
+
+.welcome-gate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.welcome-choice-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem 1.15rem;
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.welcome-choice-btn.choice-primary {
+    background: linear-gradient(145deg, #eef2ff 0%, #ffffff 100%);
+    border-color: #6366f1;
+}
+
+.welcome-choice-btn.choice-guide {
+    background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+    border-color: #10b981;
+}
+
+.welcome-choice-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+}
+
+.choice-icon {
+    font-size: 2.3rem;
+    margin-bottom: 0.65rem;
+}
+
+.choice-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.4rem;
+}
+
+.choice-desc {
+    font-size: 0.84rem;
+    color: #475569;
+    line-height: 1.45;
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+.choice-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    border-radius: 20px;
+}
+
+.choice-primary .choice-cta {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.choice-guide .choice-cta {
+    background: #059669;
+    color: #ffffff;
+}
+
+/* Visual Mindmap Guide Modal */
+.mindmap-modal-box {
+    max-width: 860px !important;
+    width: 94vw !important;
+}
+
+.mindmap-canvas {
+    padding: 0.75rem 0 1rem 0;
+}
+
+.mindmap-root {
+    display: flex;
+    justify-content: center;
+}
+
+.mindmap-root-node {
+    background: linear-gradient(135deg, #1e3a8a 0%, #4f46e5 100%);
+    color: #ffffff;
+    padding: 0.85rem 1.75rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+}
+
+.mindmap-root-node span {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.mindmap-root-node small {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.mindmap-connector-line {
+    width: 2px;
+    height: 22px;
+    background: #94a3b8;
+    margin: 0 auto;
+}
+
+.mindmap-branches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    border-top: 2px solid #94a3b8;
+    padding-top: 1rem;
+}
+
+.mindmap-branch {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 0.9rem;
+    border: 1.5px solid #cbd5e1;
+    position: relative;
+}
+
+.mindmap-branch.branch-blue { border-color: #3b82f6; background: #eff6ff; }
+.mindmap-branch.branch-purple { border-color: #a855f7; background: #faf5ff; }
+.mindmap-branch.branch-green { border-color: #10b981; background: #ecfdf5; }
+.mindmap-branch.branch-amber { border-color: #f59e0b; background: #fffbeb; }
+
+.branch-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.15rem 0.55rem;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0f172a;
+    margin-bottom: 0.45rem;
+    border: 1px solid #cbd5e1;
+}
+
+.mindmap-branch h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+.mindmap-branch ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.8rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.mindmap-branch li {
+    margin-bottom: 0.25rem;
+}
+
+.mindmap-footer-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 900px) {
+    .mindmap-branches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: none;
+        padding-top: 0.5rem;
+    }
+    .mindmap-connector-line {
+        height: 12px;
+    }
+}
+
+@media (max-width: 640px) {
+    .welcome-gate-card {
+        padding: 1.35rem 1rem;
+    }
+    .welcome-gate-title {
+        font-size: 1.25rem;
+    }
+    .welcome-gate-grid {
+        grid-template-columns: 1fr;
+    }
+    .mindmap-branches {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 
 
 

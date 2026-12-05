@@ -87,10 +87,40 @@ Cơ hội nghề nghiệp: Chuyên viên Digital Marketing, Quản lý tài kho�
         "name": "Tài chính - Ngân hàng & Fintech (Finance & Banking)",
         "category": "Kinh tế & Quản lý",
         "holland": "CEI",
-        "keywords": ["tài chính", "ngân hàng", "chứng khoán", "đầu tư", "tiền tệ", "fintech", "kế toán", "con số", "báo cáo tài chính"],
+        "keywords": ["tài chính", "ngân hàng", "chứng khoán", "đầu tư", "tiền tệ", "fintech", "con số", "báo cáo tài chính"],
         "content": """Tài chính - Ngân hàng chuyên sâu về dòng vốn doanh nghiệp, thị trường chứng khoán, quản trị rủi ro tín dụng và các công nghệ tài chính mới như thanh toán ví điện tử, ngân hàng số.
 Phù hợp với học sinh thích các con số, cẩn trọng, kỷ luật, có óc quan sát thị trường và khả năng giữ bình tĩnh trước áp lực biến động thị trường.
 Cơ hội nghề nghiệp: Chuyên viên phân tích đầu tư chứng khoán, Quản lý tài sản (Wealth Management), Thẩm định tín dụng ngân hàng, Chuyên viên Fintech."""
+    },
+    {
+        "code": "7340301",
+        "name": "Kế toán & Kiểm toán Doanh nghiệp (Accounting & Auditing)",
+        "category": "Kinh tế & Quản lý",
+        "holland": "CES",
+        "keywords": ["kế toán", "kiểm toán", "sổ sách", "thuế", "big4", "báo cáo tài chính", "chứng từ", "con số", "kiểm soát nội bộ"],
+        "content": """Kế toán & Kiểm toán đào tạo chuyên môn lập báo cáo tài chính, kê khai thuế, kiểm toán độc lập (chuẩn Big4 quốc tế) và quản trị chi phí doanh nghiệp.
+Phù hợp với học sinh tỉ mỉ, trung thực, kỷ luật cao, thích làm việc với con số chính xác và sự ổn định lâu dài.
+Cơ hội nghề nghiệp: Kế toán trưởng, Kiểm toán viên tại Deloitte/PwC/EY/KPMG, Chuyên viên tư vấn thuế, Kiểm soát viên tài chính."""
+    },
+    {
+        "code": "7340404",
+        "name": "Quản trị Nhân lực (Human Resource Management - HR)",
+        "category": "Kinh tế & Quản lý",
+        "holland": "SEC",
+        "keywords": ["nhân sự", "nhân lực", "hr", "tuyển dụng", "đào tạo", "lương thưởng", "văn hóa doanh nghiệp", "con người"],
+        "content": """Quản trị Nhân lực đào tạo kỹ năng tuyển dụng nhân tài, đánh giá năng lực, xây dựng chế độ đãi ngộ và phát triển con người trong tổ chức.
+Phù hợp với học sinh thích tương tác với con người, thấu cảm, giao tiếp khéo léo và công tâm.
+Cơ hội nghề nghiệp: Chuyên viên Nhân sự (HR), Talent Acquisition, HRBP, Giám đốc Nhân sự."""
+    },
+    {
+        "code": "7340405",
+        "name": "Hệ thống Thông tin Quản lý (MIS & Business Analyst)",
+        "category": "Kinh tế & Quản lý",
+        "holland": "ICE",
+        "keywords": ["mis", "hệ thống thông tin", "business analyst", "ba", "erp", "công nghệ kinh doanh", "phân tích nghiệp vụ", "không code"],
+        "content": """Hệ thống Thông tin Quản lý (MIS) kết hợp kiến thức kinh tế quản trị với công nghệ phần mềm doanh nghiệp (ERP, SAP, BI) và phân tích nghiệp vụ (Business Analyst).
+Lựa chọn lý tưởng cho học sinh thích công nghệ nhưng không muốn ngồi viết code thuần túy suốt ngày.
+Cơ hội nghề nghiệp: Business Analyst (BA), Chuyên viên triển khai ERP, Quản trị dữ liệu doanh nghiệp."""
     },
     {
         "code": "ECO-LOG",
@@ -225,7 +255,7 @@ Cơ hội nghề nghiệp: Kỹ sư R&D Ô tô/Xe điện tại VinFast, Toyota,
     {
         "code": "TOUR-HOSP",
         "name": "Quản trị Du lịch & Khách sạn Quốc tế (Hospitality & Tourism)",
-        "category": "Kinh tế & Quản lý",
+        "category": "Du lịch & Khách sạn",
         "holland": "ESC",
         "keywords": ["du lịch", "khách sạn", "nhà hàng", "resort", "hướng dẫn viên", "lữ hành", "ẩm thực", "dịch vụ", "tour", "tiếp viên"],
         "content": """Quản trị Khách sạn & Du lịch trang bị kỹ năng vận hành chuỗi khu nghỉ dưỡng 5 sao, thiết kế tour trải nghiệm quốc tế, lễ tân cao cấp, nghệ thuật ẩm thực và quản trị nhân sự dịch vụ.

@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="styles.css?v=5.5">
+    <link rel="stylesheet" href="styles.css?v=5.6">
 </head>
 <body>
     <!-- Navigation Header -->
@@ -55,6 +55,13 @@
                                 </div>
                             </a>
                             <div class="left-nav-divider"></div>
+                            <a href="javascript:void(0)" class="left-nav-item" onclick="openMindmapGuideModal(); closeLeftNavMenu()">
+                                <div class="nav-item-icon bg-info-soft" style="background: #e0f2fe;"><i class="fa-solid fa-diagram-project text-primary"></i></div>
+                                <div class="nav-item-text">
+                                    <strong>Hướng Dẫn (Sơ đồ Tư duy)</strong>
+                                    <small>Xem luồng 4 bước ngắn gọn, dễ hiểu</small>
+                                </div>
+                            </a>
                             <a href="javascript:void(0)" class="left-nav-item" onclick="openWishlistDrawer(); closeLeftNavMenu()">
                                 <div class="nav-item-icon bg-danger-soft"><i class="fa-solid fa-heart text-danger"></i></div>
                                 <div class="nav-item-text">
@@ -77,8 +84,8 @@
             </div>
 
             <div class="nav-right">
-                <button type="button" class="btn-nav-guide" onclick="toggleUserGuide(true)" title="Xem bảng hướng dẫn sử dụng nhanh">
-                    <i class="fa-solid fa-circle-question text-primary"></i> <span>Hướng Dẫn</span>
+                <button type="button" class="btn-nav-guide" onclick="openMindmapGuideModal()" title="Xem hướng dẫn bằng Sơ đồ Tư duy">
+                    <i class="fa-solid fa-diagram-project text-primary"></i> <span>Hướng Dẫn</span>
                 </button>
                 <button type="button" class="btn-nav-wishlist" onclick="openWishlistDrawer()" title="Mở danh sách ngành đã lưu">
                     <i class="fa-solid fa-heart text-danger"></i> <span>Tủ Nguyện Vọng (<strong id="nav-wishlist-count">0</strong>)</span>
@@ -99,11 +106,96 @@
         </div>
     </section>
 
+    <!-- Welcome Gate Overlay (2 Khung Lựa Chọn Khi Vào Web) -->
+    <div id="welcome-gate-overlay" class="welcome-gate-overlay">
+        <div class="welcome-gate-card">
+            <div class="welcome-gate-badge">🎓 Hệ Thống Tư Vấn Tuyển Sinh & Hướng Nghiệp AI</div>
+            <h2 class="welcome-gate-title">Chào mừng bạn đến với EduCompass AI</h2>
+            <p class="welcome-gate-sub">Bạn muốn bắt đầu ngay hay xem nhanh hướng dẫn bằng sơ đồ?</p>
+            <div class="welcome-gate-grid">
+                <button type="button" class="welcome-choice-btn choice-primary" onclick="enterInterviewForm()">
+                    <div class="choice-icon">🎯</div>
+                    <div class="choice-title">Tiến hành Phỏng vấn Ngành nghề</div>
+                    <div class="choice-desc">Vào thẳng mục nhập điểm, chọn trường &amp; nhận 10 nguyện vọng phù hợp nhất</div>
+                    <span class="choice-cta">Bắt đầu ngay <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button type="button" class="welcome-choice-btn choice-guide" onclick="openMindmapGuideModal()">
+                    <div class="choice-icon">🗺️</div>
+                    <div class="choice-title">Hướng dẫn (Sơ đồ Tư duy)</div>
+                    <div class="choice-desc">Xem sơ đồ 4 bước cực ngắn gọn, dễ hiểu, không cần đọc chữ dài</div>
+                    <span class="choice-cta">Xem sơ đồ <i class="fa-solid fa-diagram-project"></i></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hướng Dẫn Bằng Sơ Đồ Tư Duy (Mở từ Welcome Gate hoặc Menu -> Hướng Dẫn) -->
+    <div id="mindmap-guide-modal" class="modal-overlay hidden" onclick="if(event.target===this) closeMindmapGuideModal()">
+        <div class="modal-content mindmap-modal-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-diagram-project text-primary"></i> Hướng Dẫn Nhanh Bằng Sơ Đồ Tư Duy</h3>
+                <button type="button" class="btn-close-modal" onclick="closeMindmapGuideModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="mindmap-canvas">
+                <div class="mindmap-root">
+                    <div class="mindmap-root-node">
+                        <span>🎓 EduCompass AI</span>
+                        <small>4 bước chọn đúng ngành &amp; đỗ ĐH</small>
+                    </div>
+                </div>
+                <div class="mindmap-connector-line"></div>
+                <div class="mindmap-branches">
+                    <div class="mindmap-branch branch-blue">
+                        <div class="branch-badge">Bước 1</div>
+                        <h4>📝 Nhập Điểm</h4>
+                        <ul>
+                            <li>Chọn khối thi (A00, A01, D01...)</li>
+                            <li>Gõ điểm nhanh: <code>95</code> → <code>9.5</code></li>
+                            <li>Thêm IELTS &amp; Khu vực ưu tiên</li>
+                        </ul>
+                    </div>
+                    <div class="mindmap-branch branch-purple">
+                        <div class="branch-badge">Bước 2</div>
+                        <h4>💡 Sở Thích &amp; Trường</h4>
+                        <ul>
+                            <li>Chọn <strong>1 trường</strong> hoặc <strong>Tất cả</strong></li>
+                            <li>Bấm thẻ gợi ý (hoặc gõ điều bạn ghét)</li>
+                            <li>Làm nhanh 6 câu Holland (nếu cần)</li>
+                        </ul>
+                    </div>
+                    <div class="mindmap-branch branch-green">
+                        <div class="branch-badge">Bước 3</div>
+                        <h4>🎯 Xem 10 Nguyện Vọng</h4>
+                        <ul>
+                            <li>🟢 <strong>An toàn:</strong> Dư điểm, chắc đỗ</li>
+                            <li>🟡 <strong>Vừa sức:</strong> Ngang điểm chuẩn</li>
+                            <li>🔴 <strong>Thử thách:</strong> Cần cố gắng thêm</li>
+                        </ul>
+                    </div>
+                    <div class="mindmap-branch branch-amber">
+                        <div class="branch-badge">Bước 4</div>
+                        <h4>🛠️ Kiểm Chứng Kỹ</h4>
+                        <ul>
+                            <li>💰 Tính tiền học &amp; Hoàn vốn</li>
+                            <li>📋 Xem nghề này hằng ngày làm gì</li>
+                            <li>❤️ Lưu lại &amp; gửi Bố Mẹ xem</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mindmap-footer-cta">
+                <button type="button" class="btn-primary btn-large" onclick="enterInterviewForm()">
+                    <i class="fa-solid fa-rocket"></i> Đã Hiểu! Tiến Hành Phỏng Vấn Ngành Nghề Ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Container -->
     <main class="main-container">
 
-        <!-- Quick User Guide Section -->
-        <section id="user-guide-section" class="user-guide-card">
+        <!-- Quick User Guide Section (Ẩn mặc định khỏi màn hình nhập điểm theo góp ý người dùng) -->
+        <section id="user-guide-section" class="user-guide-card" style="display: none !important;">
             <div class="user-guide-header" onclick="toggleUserGuide()">
                 <div class="user-guide-header-title">
                     <span class="user-guide-icon"><i class="fa-solid fa-lightbulb"></i></span>
@@ -1500,6 +1592,6 @@
     </footer>
 
     <!-- App Logic -->
-    <script src="app.js?v=5.6"></script>
+    <script src="app.js?v=5.7"></script>
 </body>
 </html>
