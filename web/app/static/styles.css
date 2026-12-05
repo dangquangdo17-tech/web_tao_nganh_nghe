@@ -7774,6 +7774,56 @@ html, body {
     }
 }
 
+/* =========================================================================
+   SMART SCORE INPUT HINTS & RESET BUTTON (v5.5)
+   ========================================================================= */
+.btn-reset-scores {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.2s;
+}
+
+.btn-reset-scores:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+.score-input-hint {
+    margin-top: 0.65rem;
+    font-size: 0.76rem;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+    line-height: 1.4;
+}
+
+.score-input-hint code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.score-sub-hint {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin-top: 0.1rem;
+    line-height: 1.2;
+}
+
+
 
 
 

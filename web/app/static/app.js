@@ -4990,5 +4990,97 @@ function toggleUserGuide(forceOpen = false) {
     }
 }
 
+// =========================================================================
+// SMART SCORE AUTO-DECIMAL FORMATTER (95 -> 9.5, 9 -> 9.0, 10 -> 10.0)
+// =========================================================================
+function attachSmartScoreFormatters() {
+    const scoreInputs = document.querySelectorAll(".smart-score-input");
+    scoreInputs.forEach(input => {
+        if (input.dataset.smartBound === "true") return;
+        input.dataset.smartBound = "true";
+
+        const maxVal = parseFloat(input.getAttribute("data-max") || "10");
+
+        input.addEventListener("input", function (e) {
+            let val = this.value.replace(/,/g, ".");
+            // Chỉ giữ số và tối đa 1 dấu chấm
+            val = val.replace(/[^0-9.]/g, "");
+            const parts = val.split(".");
+            if (parts.length > 2) {
+                val = parts[0] + "." + parts.slice(1).join("");
+            }
+
+            // Tự động chèn dấu chấm khi gõ 2 chữ số > 10 (vd: 95 -> 9.5, 78 -> 7.8)
+            const isDeleting = e && e.inputType && e.inputType.startsWith("delete");
+            if (!isDeleting && !val.includes(".") && val.length === 2) {
+                const twoDigits = parseInt(val, 10);
+                if (!isNaN(twoDigits) && twoDigits > 10) {
+                    val = val[0] + "." + val[1];
+                }
+            }
+
+            // Giới hạn tối đa 2 chữ số thập phân
+            if (val.includes(".")) {
+                const [intPart, decPart] = val.split(".");
+                val = intPart + "." + decPart.slice(0, 2);
+            }
+
+            // Kẹp trần theo maxVal (10.0, 9.0, 3.0)
+            const num = parseFloat(val);
+            if (!isNaN(num) && num > maxVal) {
+                val = maxVal.toFixed(1);
+            }
+
+            this.value = val;
+        });
+
+        input.addEventListener("blur", function () {
+            let val = this.value.trim().replace(/,/g, ".");
+            if (val === "") return;
+
+            let num = parseFloat(val);
+            if (isNaN(num)) {
+                this.value = "";
+                return;
+            }
+            if (num < 0) num = 0;
+            if (num > maxVal) num = maxVal;
+
+            // Nếu là số nguyên (vd: 9 -> 9.0, 10 -> 10.0, 0 -> 0.0) hoặc kết thúc bằng dấu chấm
+            if (!val.includes(".") || val.endsWith(".")) {
+                this.value = num.toFixed(1);
+            } else {
+                const decLen = val.split(".")[1]?.length || 0;
+                this.value = decLen === 0 ? num.toFixed(1) : String(num);
+            }
+
+            if (this.id === "ielts-score" && typeof updatePriorityPreview === "function") {
+                updatePriorityPreview();
+            }
+        });
+    });
+}
+
+window.resetAllScoresToZero = function () {
+    const ids = [
+        "score-toan", "score-van", "score-anh", "score-ly",
+        "score-hoa", "score-sinh", "score-su", "score-dia",
+        "transcript-gpa", "ielts-score", "bonus-points",
+        "score-hsa", "score-apt", "score-tsa"
+    ];
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+    if (typeof updatePriorityPreview === "function") {
+        updatePriorityPreview();
+    }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    attachSmartScoreFormatters();
+});
+
+
 
 

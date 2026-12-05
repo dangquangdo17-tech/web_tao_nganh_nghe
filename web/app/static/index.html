@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="styles.css?v=5.4">
+    <link rel="stylesheet" href="styles.css?v=5.5">
 </head>
 <body>
     <!-- Navigation Header -->
@@ -437,8 +437,11 @@
                     </div>
 
                     <!-- Bước 2: Ghi điểm cho các môn đã chọn -->
-                    <div class="subject-step-title mb-2">
+                    <div class="subject-step-title mb-2" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
                         <span><i class="fa-solid fa-pencil text-success"></i> Bước 2: Ghi điểm dự đoán cho 4 môn thi</span>
+                        <button type="button" class="btn-reset-scores" onclick="resetAllScoresToZero()" title="Xóa toàn bộ điểm đang nhập về 0">
+                            <i class="fa-solid fa-rotate-left"></i> Đặt lại về 0
+                        </button>
                     </div>
 
                     <div class="subjects-grid">
@@ -447,57 +450,60 @@
                                 <label>Toán</label>
                                 <span class="sub-role-tag role-core" id="tag-role-toan">Môn chính</span>
                             </div>
-                            <input type="number" id="score-toan" step="0.1" min="0" max="10" value="7.2" placeholder="7.0">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="score-toan" data-max="10" placeholder="0">
                         </div>
                         <div class="input-group subject-input-item" id="wrap-score-van">
                             <div class="subject-label-row">
                                 <label>Ngữ văn</label>
                                 <span class="sub-role-tag role-core" id="tag-role-van">Môn chính</span>
                             </div>
-                            <input type="number" id="score-van" step="0.1" min="0" max="10" value="7.0" placeholder="7.0">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="score-van" data-max="10" placeholder="0">
                         </div>
                         <div class="input-group subject-input-item" id="wrap-score-anh">
                             <div class="subject-label-row">
                                 <label>Tiếng Anh</label>
                                 <span class="sub-role-tag role-core" id="tag-role-anh">Môn chính</span>
                             </div>
-                            <input type="number" id="score-anh" step="0.1" min="0" max="10" value="7.8" placeholder="7.5">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="score-anh" data-max="10" placeholder="0">
                         </div>
                         <div class="input-group subject-input-item" id="wrap-score-ly">
                             <div class="subject-label-row">
                                 <label>Vật lý</label>
                                 <span class="sub-role-tag role-elective" id="tag-role-ly">Môn chọn khối A01</span>
                             </div>
-                            <input type="number" id="score-ly" step="0.1" min="0" max="10" value="7.5" placeholder="7.5">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="score-ly" data-max="10" placeholder="0">
                         </div>
                         <div class="input-group subject-input-item hidden" id="wrap-score-hoa" style="display: none;">
                             <div class="subject-label-row">
                                 <label>Hóa học</label>
                                 <span class="sub-role-tag role-elective" id="tag-role-hoa">Môn chọn</span>
                             </div>
-                            <input type="number" id="score-hoa" step="0.1" min="0" max="10" value="6.5" placeholder="6.5">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="score-hoa" data-max="10" placeholder="0">
                         </div>
                         <div class="input-group subject-input-item hidden" id="wrap-score-sinh" style="display: none;">
                             <div class="subject-label-row">
                                 <label>Sinh học</label>
                                 <span class="sub-role-tag role-elective" id="tag-role-sinh">Môn chọn</span>
                             </div>
-                            <input type="number" id="score-sinh" step="0.1" min="0" max="10" value="6.0" placeholder="6.0">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="score-sinh" data-max="10" placeholder="0">
                         </div>
                         <div class="input-group subject-input-item hidden" id="wrap-score-su" style="display: none;">
                             <div class="subject-label-row">
                                 <label>Lịch sử</label>
                                 <span class="sub-role-tag role-elective" id="tag-role-su">Môn chọn</span>
                             </div>
-                            <input type="number" id="score-su" step="0.1" min="0" max="10" value="6.5" placeholder="6.5">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="score-su" data-max="10" placeholder="0">
                         </div>
                         <div class="input-group subject-input-item hidden" id="wrap-score-dia" style="display: none;">
                             <div class="subject-label-row">
                                 <label>Địa lý</label>
                                 <span class="sub-role-tag role-elective" id="tag-role-dia">Môn chọn</span>
                             </div>
-                            <input type="number" id="score-dia" step="0.1" min="0" max="10" value="6.8" placeholder="6.8">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="score-dia" data-max="10" placeholder="0">
                         </div>
+                    </div>
+                    <div class="score-input-hint">
+                        <i class="fa-regular fa-lightbulb"></i> Ví dụ: <strong>8.5</strong> (Mẹo nhập nhanh: gõ <code>95</code> tự thành <code>9.5</code>, gõ <code>9</code> thành <code>9.0</code>, gõ <code>10</code> thành <code>10.0</code>)
                     </div>
                 </div>
 
@@ -508,15 +514,18 @@
                     <div class="grid-3-cols mb-3">
                         <div class="input-group" id="wrap-transcript-gpa">
                             <label id="label-transcript-gpa">Điểm TB Học Bạ (GPA 3 năm)</label>
-                            <input type="number" id="transcript-gpa" step="0.1" min="0" max="10" value="7.8" placeholder="vd: 7.8">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="transcript-gpa" data-max="10" placeholder="0">
+                            <small class="score-sub-hint">vd: 7.8 (gõ 78 → 7.8)</small>
                         </div>
                         <div class="input-group" id="wrap-ielts-score">
                             <label id="label-ielts-score"><i class="fa-solid fa-certificate"></i> Chứng chỉ IELTS (nếu có)</label>
-                            <input type="number" id="ielts-score" step="0.5" min="4.0" max="9.0" value="6.5" placeholder="vd: 6.5" oninput="updatePriorityPreview()">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="ielts-score" data-max="9" placeholder="0" oninput="updatePriorityPreview()">
+                            <small class="score-sub-hint">vd: 6.5 (gõ 65 → 6.5)</small>
                         </div>
                         <div class="input-group" id="wrap-bonus-points">
                             <label id="label-bonus-points" title="Điểm thưởng giải HSG Tỉnh/QG, khuyến khích học sinh chuyên"><i class="fa-solid fa-medal"></i> Điểm thưởng HSG/Khác</label>
-                            <input type="number" id="bonus-points" step="0.25" min="0" max="3.0" value="0.0" placeholder="vd: 1.0">
+                            <input type="text" inputmode="decimal" class="smart-score-input" id="bonus-points" data-max="3" placeholder="0">
+                            <small class="score-sub-hint">vd: 1.0 (tối đa 3.0)</small>
                         </div>
                     </div>
 
@@ -1491,6 +1500,6 @@
     </footer>
 
     <!-- App Logic -->
-    <script src="app.js?v=5.5"></script>
+    <script src="app.js?v=5.6"></script>
 </body>
 </html>
