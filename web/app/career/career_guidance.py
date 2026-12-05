@@ -1278,7 +1278,12 @@ def calculate_education_roi(
         "HUMG": {"name": "Trường ĐH Mỏ - Địa chất", "standard": 20.0, "high_quality": 30.0, "international": 42.0, "city": "Hà Nội", "years": 4.5},
         "HUIT": {"name": "Trường ĐH Công Thương TP.HCM", "standard": 24.0, "high_quality": 35.0, "international": 50.0, "city": "TP. Hồ Chí Minh", "years": 4.0},
         "UTH": {"name": "Trường ĐH Giao thông Vận tải TP.HCM", "standard": 22.0, "high_quality": 32.0, "international": 48.0, "city": "TP. Hồ Chí Minh", "years": 4.0},
-        "SGU": {"name": "Trường Đại học Sài Gòn", "standard": 20.0, "high_quality": 32.0, "international": 48.0, "city": "TP. Hồ Chí Minh", "years": 4.0}
+        "SGU": {"name": "Trường Đại học Sài Gòn", "standard": 20.0, "high_quality": 32.0, "international": 48.0, "city": "TP. Hồ Chí Minh", "years": 4.0},
+        "UEL": {"name": "Trường ĐH Kinh tế - Luật (ĐHQG-HCM)", "standard": 30.0, "high_quality": 55.0, "international": 85.0, "city": "TP. Hồ Chí Minh", "years": 4.0},
+        "UHS": {"name": "Trường ĐH Khoa học Sức khỏe (ĐHQG-HCM)", "standard": 50.0, "high_quality": 70.0, "international": 95.0, "city": "TP. Hồ Chí Minh", "years": 6.0},
+        "ULAW": {"name": "Trường Đại học Luật TP. Hồ Chí Minh", "standard": 34.0, "high_quality": 65.0, "international": 95.0, "city": "TP. Hồ Chí Minh", "years": 4.0},
+        "TUAF": {"name": "Trường ĐH Nông Lâm - ĐH Thái Nguyên", "standard": 16.0, "high_quality": 24.0, "international": 35.0, "city": "Thái Nguyên", "years": 4.0},
+        "VNUF": {"name": "Trường Đại học Lâm nghiệp", "standard": 16.0, "high_quality": 25.0, "international": 38.0, "city": "Hà Nội", "years": 4.0}
     }
 
     # Chi phí sinh hoạt hàng tháng ước tính (triệu VNĐ/tháng)

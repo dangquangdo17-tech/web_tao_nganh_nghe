@@ -2843,6 +2843,14 @@ const ALL_UNIVERSITIES_DATA = [
     { code: "HCMUTE", name: "Trường ĐH Sư phạm Kỹ thuật TP.HCM", region: "Miền Nam", base_tuition: 28 },
     { code: "CTU", name: "Trường Đại học Cần Thơ", region: "Miền Nam", base_tuition: 20 },
     { code: "PNTU", name: "Trường ĐH Y khoa Phạm Ngọc Thạch", region: "Miền Nam", base_tuition: 45 },
+    { code: "UEL", name: "Trường Đại học Kinh tế - Luật (ĐHQG-HCM)", region: "Miền Nam", base_tuition: 30 },
+    { code: "UHS", name: "Trường Đại học Khoa học Sức khỏe (ĐHQG-HCM)", region: "Miền Nam", base_tuition: 50 },
+    { code: "ULAW", name: "Trường Đại học Luật TP. Hồ Chí Minh", region: "Miền Nam", base_tuition: 34 },
+    { code: "NLU", name: "Trường Đại học Nông Lâm TP. Hồ Chí Minh", region: "Miền Nam", base_tuition: 22 },
+    { code: "VNUA", name: "Học viện Nông nghiệp Việt Nam", region: "Miền Bắc", base_tuition: 20 },
+    { code: "HUAF", name: "Trường Đại học Nông Lâm - ĐH Huế", region: "Miền Trung", base_tuition: 18 },
+    { code: "TUAF", name: "Trường Đại học Nông Lâm - ĐH Thái Nguyên", region: "Miền Bắc", base_tuition: 18 },
+    { code: "VNUF", name: "Trường Đại học Lâm nghiệp", region: "Miền Bắc", base_tuition: 18 },
     { code: "TDTU", name: "Trường Đại học Tôn Đức Thắng", region: "Miền Nam", base_tuition: 32 },
     { code: "FPT", name: "Đại học FPT", region: "Toàn quốc", base_tuition: 75 },
     { code: "RMIT", name: "Đại học RMIT Việt Nam", region: "Toàn quốc", base_tuition: 320 }
@@ -3998,6 +4006,126 @@ const SCHOOL_METADATA = {
         methods: "THPT + ĐGNL + Học bạ THPT",
         focusInputs: ["apt", "gpa"],
         defaultKhoi: "A01"
+    },
+    UEL: {
+        code: "UEL", name: "Trường Đại học Kinh tế - Luật (ĐHQG-HCM)", logo: "⚖️", region: "TP. Hồ Chí Minh (Miền Nam)", type: "Công lập",
+        tuition: "25 - 45 tr/năm", website: "https://uel.edu.vn",
+        desc: "Trường thành viên trọng điểm của ĐHQG-HCM hàng đầu phía Nam về Kinh tế, Tài chính và Luật.",
+        methods: "ĐGNL ĐHQG-HCM (APT) + Điểm thi THPT + Ưu tiên xét tuyển",
+        focusInputs: ["apt", "ielts"],
+        defaultKhoi: "D01"
+    },
+    UHS: {
+        code: "UHS", name: "Trường Đại học Khoa học Sức khỏe (ĐHQG-HCM)", logo: "🧬", region: "TP. Hồ Chí Minh (Miền Nam)", type: "Công lập",
+        tuition: "45 - 65 tr/năm", website: "https://uhsvnu.edu.vn",
+        desc: "Trường thành viên mới của ĐHQG-HCM đào tạo Bác sĩ Y khoa, Dược sĩ, Răng - Hàm - Mặt và Điều dưỡng chất lượng cao.",
+        methods: "ĐGNL ĐHQG-HCM (APT) + Điểm thi THPT (Khối B00/A00)",
+        focusInputs: ["apt"],
+        defaultKhoi: "B00"
+    },
+    ULAW: {
+        code: "ULAW", name: "Trường Đại học Luật TP. Hồ Chí Minh", logo: "⚖️", region: "TP. Hồ Chí Minh (Miền Nam)", type: "Công lập",
+        tuition: "30 - 48 tr/năm", website: "https://hcmulaw.edu.vn",
+        desc: "Cơ sở đào tạo Luật học, Luật Thương mại Quốc tế và Quản trị - Luật trọng điểm hàng đầu phía Nam.",
+        methods: "THPT + Xét tuyển sớm (IELTS/Học bạ) + Tuyển thẳng",
+        focusInputs: ["gpa", "ielts"],
+        defaultKhoi: "D01"
+    },
+    NLU: {
+        code: "NLU", name: "Trường Đại học Nông Lâm TP. Hồ Chí Minh", logo: "🌱", region: "TP. Hồ Chí Minh (Miền Nam)", type: "Công lập",
+        tuition: "18 - 28 tr/năm", website: "https://hcmuaf.edu.vn",
+        desc: "Đại học đa ngành hàng đầu phía Nam về Nông nghiệp Công nghệ cao, Thú y, Lâm nghiệp và Công nghệ Thực phẩm.",
+        methods: "THPT + ĐGNL ĐHQG-HCM + Học bạ THPT",
+        focusInputs: ["gpa"],
+        defaultKhoi: "B00"
+    },
+    VNUA: {
+        code: "VNUA", name: "Học viện Nông nghiệp Việt Nam", logo: "🌾", region: "Hà Nội (Miền Bắc)", type: "Công lập",
+        tuition: "18 - 25 tr/năm", website: "https://vnua.edu.vn",
+        desc: "Học viện trọng điểm quốc gia về Nông nghiệp thông minh, Thú y, Kinh tế nông nghiệp và Công nghệ sinh học.",
+        methods: "THPT + Học bạ THPT + Tuyển thẳng",
+        focusInputs: ["gpa"],
+        defaultKhoi: "B00"
+    },
+    HUAF: {
+        code: "HUAF", name: "Trường Đại học Nông Lâm - ĐH Huế", logo: "🌿", region: "Thừa Thiên Huế (Miền Trung)", type: "Công lập",
+        tuition: "16 - 22 tr/năm", website: "https://huaf.edu.vn",
+        desc: "Trung tâm đào tạo Nông Lâm, Thủy sản và Thú y uy tín hàng đầu khu vực miền Trung.",
+        methods: "THPT + Học bạ THPT",
+        focusInputs: ["gpa"],
+        defaultKhoi: "B00"
+    },
+    TUAF: {
+        code: "TUAF", name: "Trường Đại học Nông Lâm - ĐH Thái Nguyên", logo: "🌲", region: "Thái Nguyên (Miền Bắc)", type: "Công lập",
+        tuition: "15 - 22 tr/năm", website: "https://tuaf.edu.vn",
+        desc: "Trung tâm đào tạo Nông nghiệp, Lâm nghiệp và Quản lý Tài nguyên vùng Trung du Miền núi phía Bắc.",
+        methods: "THPT + Học bạ THPT",
+        focusInputs: ["gpa"],
+        defaultKhoi: "B00"
+    },
+    VNUF: {
+        code: "VNUF", name: "Trường Đại học Lâm nghiệp", logo: "🌳", region: "Hà Nội (Miền Bắc)", type: "Công lập",
+        tuition: "15 - 24 tr/năm", website: "https://vnuf.edu.vn",
+        desc: "Đại học đầu ngành cả nước về Lâm nghiệp, Kiến trúc cảnh quan rừng, Công nghệ gỗ và Quản lý tài nguyên.",
+        methods: "THPT + Học bạ THPT",
+        focusInputs: ["gpa"],
+        defaultKhoi: "A00"
+    },
+    DHS: {
+        code: "DHS", name: "Trường Đại học Sư phạm - Đại học Huế", logo: "🎓", region: "Thừa Thiên Huế (Miền Trung)", type: "Công lập",
+        tuition: "Miễn học phí SP (NĐ 116)", website: "https://tuyensinh.dhsphue.edu.vn",
+        desc: "Đại học Sư phạm trọng điểm miền Trung đào tạo giáo viên các môn tự nhiên, xã hội và GDPT 2018.",
+        methods: "THPT + ĐGNL ĐHSP",
+        focusInputs: ["gpa"],
+        defaultKhoi: "C00"
+    },
+    HPU2: {
+        code: "HPU2", name: "Trường Đại học Sư phạm Hà Nội 2", logo: "🎓", region: "Vĩnh Phúc (Miền Bắc)", type: "Công lập",
+        tuition: "Miễn học phí SP (NĐ 116)", website: "https://hpu2.edu.vn",
+        desc: "Trường Đại học Sư phạm trọng điểm phía Bắc, cơ hội việc làm biên chế giáo viên cao.",
+        methods: "THPT + ĐGNL + Học bạ",
+        focusInputs: ["gpa"],
+        defaultKhoi: "C00"
+    },
+    TNUE: {
+        code: "TNUE", name: "Trường Đại học Sư phạm - ĐH Thái Nguyên", logo: "🎓", region: "Thái Nguyên (Miền Bắc)", type: "Công lập",
+        tuition: "Miễn học phí SP (NĐ 116)", website: "https://tnue.edu.vn",
+        desc: "Trung tâm đào tạo giáo viên trọng điểm vùng Trung du và Miền núi phía Bắc.",
+        methods: "THPT + ĐGNL",
+        focusInputs: ["gpa"],
+        defaultKhoi: "C00"
+    },
+    SGU: {
+        code: "SGU", name: "Trường Đại học Sài Gòn", logo: "🏫", region: "TP. Hồ Chí Minh (Miền Nam)", type: "Công lập",
+        tuition: "Miễn học phí SP / 20 - 32 tr/năm", website: "https://sgu.edu.vn",
+        desc: "Đại học đa ngành trực thuộc UBND TP.HCM, thế mạnh về Sư phạm, CNTT và Kinh tế.",
+        methods: "THPT + ĐGNL ĐHQG-HCM",
+        focusInputs: ["apt"],
+        defaultKhoi: "D01"
+    },
+    CTU: {
+        code: "CTU", name: "Trường Đại học Cần Thơ", logo: "🌾", region: "Cần Thơ (Miền Nam)", type: "Công lập",
+        tuition: "20 - 32 tr/năm", website: "https://ctu.edu.vn",
+        desc: "Đại học trọng điểm quốc gia vùng Đồng bằng sông Cửu Long, mạnh về Sư phạm, Nông Thủy sản và Du lịch.",
+        methods: "THPT + Học bạ + V-SAT",
+        focusInputs: ["gpa"],
+        defaultKhoi: "A00"
+    },
+    VINH: {
+        code: "VINH", name: "Trường Đại học Vinh", logo: "🏫", region: "Nghệ An (Miền Trung)", type: "Công lập",
+        tuition: "Miễn học phí SP / 20 - 30 tr/năm", website: "https://vinhuni.edu.vn",
+        desc: "Đại học trọng điểm khu vực Bắc Trung Bộ, mạnh về Sư phạm và Kỹ thuật.",
+        methods: "THPT + Học bạ",
+        focusInputs: ["gpa"],
+        defaultKhoi: "A00"
+    },
+    QNU: {
+        code: "QNU", name: "Trường Đại học Quy Nhơn", logo: "🏫", region: "Bình Định (Miền Trung)", type: "Công lập",
+        tuition: "Miễn học phí SP / 18 - 28 tr/năm", website: "https://qnu.edu.vn",
+        desc: "Đại học trọng điểm duyên hải Nam Trung Bộ, thế mạnh về Sư phạm, Du lịch và Công nghệ.",
+        methods: "THPT + Học bạ",
+        focusInputs: ["gpa"],
+        defaultKhoi: "A00"
     }
 };
 
