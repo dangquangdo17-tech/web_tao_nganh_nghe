@@ -7953,6 +7953,10 @@ html, body {
 }
 
 /* Visual Mindmap Guide Modal */
+#mindmap-guide-modal {
+    z-index: 10050 !important;
+}
+
 .mindmap-modal-box {
     max-width: 860px !important;
     width: 94vw !important;
