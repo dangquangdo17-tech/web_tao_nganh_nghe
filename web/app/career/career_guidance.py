@@ -1231,9 +1231,9 @@ def calculate_education_roi(
         "DAV": {"name": "Học viện Ngoại giao", "standard": 25.0, "high_quality": 42.0, "international": 65.0, "city": "Hà Nội", "years": 4.0},
         "AOF": {"name": "Học viện Tài chính", "standard": 25.0, "high_quality": 40.0, "international": 65.0, "city": "Hà Nội", "years": 4.0},
         "TMU": {"name": "Trường Đại học Thương mại", "standard": 26.0, "high_quality": 38.0, "international": 60.0, "city": "Hà Nội", "years": 4.0},
-        "HNUE": {"name": "Trường ĐH Sư phạm Hà Nội", "standard": 0.0, "high_quality": 0.0, "international": 30.0, "city": "Hà Nội", "years": 4.0, "pedagogy_support": 3.63},
-        "HPU2": {"name": "Trường ĐH Sư phạm Hà Nội 2", "standard": 0.0, "high_quality": 0.0, "international": 25.0, "city": "Vĩnh Phúc", "years": 4.0, "pedagogy_support": 3.63},
-        "TNUE": {"name": "Trường ĐH Sư phạm - ĐH Thái Nguyên", "standard": 0.0, "high_quality": 0.0, "international": 25.0, "city": "Thái Nguyên", "years": 4.0, "pedagogy_support": 3.63},
+        "HNUE": {"name": "Trường ĐH Sư phạm Hà Nội", "standard": 18.0, "high_quality": 28.0, "international": 38.0, "city": "Hà Nội", "years": 4.0, "pedagogy_support": 3.63},
+        "HPU2": {"name": "Trường ĐH Sư phạm Hà Nội 2", "standard": 16.0, "high_quality": 24.0, "international": 32.0, "city": "Vĩnh Phúc", "years": 4.0, "pedagogy_support": 3.63},
+        "TNUE": {"name": "Trường ĐH Sư phạm - ĐH Thái Nguyên", "standard": 16.0, "high_quality": 24.0, "international": 32.0, "city": "Thái Nguyên", "years": 4.0, "pedagogy_support": 3.63},
         "HAU": {"name": "Trường ĐH Kiến trúc Hà Nội", "standard": 24.0, "high_quality": 36.0, "international": 55.0, "city": "Hà Nội", "years": 5.0},
         "MTCN": {"name": "Trường ĐH Mỹ thuật Công nghiệp", "standard": 20.0, "high_quality": 32.0, "international": 50.0, "city": "Hà Nội", "years": 4.0},
         "HANU": {"name": "Trường Đại học Hà Nội", "standard": 26.0, "high_quality": 40.0, "international": 65.0, "city": "Hà Nội", "years": 4.0},
@@ -1245,7 +1245,7 @@ def calculate_education_roi(
 
         # Miền Trung
         "DUT": {"name": "Trường ĐH Bách khoa - ĐH Đà Nẵng", "standard": 26.0, "high_quality": 38.0, "international": 55.0, "city": "Đà Nẵng", "years": 4.5},
-        "DHS": {"name": "Trường ĐH Sư phạm - ĐH Huế", "standard": 0.0, "high_quality": 0.0, "international": 25.0, "city": "Thừa Thiên Huế", "years": 4.0, "pedagogy_support": 3.63},
+        "DHS": {"name": "Trường ĐH Sư phạm - ĐH Huế", "standard": 16.0, "high_quality": 24.0, "international": 32.0, "city": "Thừa Thiên Huế", "years": 4.0, "pedagogy_support": 3.63},
         "DUE": {"name": "Trường ĐH Kinh tế - ĐH Đà Nẵng", "standard": 24.0, "high_quality": 36.0, "international": 55.0, "city": "Đà Nẵng", "years": 4.0},
         "HMED": {"name": "Trường ĐH Y Dược - ĐH Huế", "standard": 40.0, "high_quality": 52.0, "international": 70.0, "city": "Thừa Thiên Huế", "years": 6.0},
         "UTE_DN": {"name": "Trường ĐH Sư phạm Kỹ thuật - ĐH Đà Nẵng", "standard": 22.0, "high_quality": 32.0, "international": 45.0, "city": "Đà Nẵng", "years": 4.0},
@@ -1259,7 +1259,7 @@ def calculate_education_roi(
         "DTU": {"name": "Trường Đại học Duy Tân", "standard": 38.0, "high_quality": 55.0, "international": 85.0, "city": "Đà Nẵng", "years": 4.0},
 
         # Miền Nam
-        "HCMUE": {"name": "Trường ĐH Sư phạm TP. Hồ Chí Minh", "standard": 0.0, "high_quality": 0.0, "international": 30.0, "city": "TP. Hồ Chí Minh", "years": 4.0, "pedagogy_support": 3.63},
+        "HCMUE": {"name": "Trường ĐH Sư phạm TP. Hồ Chí Minh", "standard": 20.0, "high_quality": 30.0, "international": 40.0, "city": "TP. Hồ Chí Minh", "years": 4.0, "pedagogy_support": 3.63},
         "HCMUT": {"name": "Trường ĐH Bách khoa - ĐHQG-HCM", "standard": 35.0, "high_quality": 50.0, "international": 80.0, "city": "TP. Hồ Chí Minh", "years": 4.5},
         "UIT": {"name": "Trường ĐH Công nghệ Thông tin - ĐHQG-HCM", "standard": 35.0, "high_quality": 48.0, "international": 75.0, "city": "TP. Hồ Chí Minh", "years": 4.0},
         "UEH": {"name": "Đại học Kinh tế TP. Hồ Chí Minh", "standard": 32.0, "high_quality": 48.0, "international": 80.0, "city": "TP. Hồ Chí Minh", "years": 4.0},
@@ -1311,8 +1311,13 @@ def calculate_education_roi(
     actual_years = study_years if study_years > 0 else u_data.get("years", 4.0)
 
     # Xác định mức học phí hàng năm
+    is_pedagogy_major = bool(
+        major_code and (str(major_code).startswith("714") or str(major_code).startswith("EDU-"))
+    )
     if custom_tuition is not None and custom_tuition > 0:
         annual_tuition = custom_tuition
+    elif is_pedagogy_major and u_data.get("pedagogy_support") and program_type == "standard":
+        annual_tuition = 0.0
     else:
         annual_tuition = u_data.get(program_type, u_data.get("standard", 25.0))
 

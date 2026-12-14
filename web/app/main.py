@@ -819,7 +819,12 @@ def get_reality_check_profiles():
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
 
-# 14. Serve Frontend Static files
+# 14. Lightweight Health Check Endpoint (dùng cho UptimeRobot / Cron-job giữ Render không bị ngủ đông)
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health_check():
+    return {"status": "ok"}
+
+# 15. Serve Frontend Static files
 static_dir = os.path.join(os.path.dirname(__file__), "static")
 if os.path.exists(static_dir):
     app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
