@@ -318,8 +318,12 @@ function loadPreset(key) {
     if (document.getElementById("priority-ethnicity")) {
         document.getElementById("priority-ethnicity").value = p.ethnicity || "kinh";
     }
-    document.getElementById("target-region").value = p.region;
-    document.getElementById("target-category").value = p.category;
+    if (document.getElementById("target-region")) {
+        document.getElementById("target-region").value = p.region;
+    }
+    if (document.getElementById("target-category")) {
+        document.getElementById("target-category").value = p.category;
+    }
     if (document.getElementById("target-tuition")) {
         document.getElementById("target-tuition").value = p.tuition || "Tất cả";
     }
@@ -402,8 +406,8 @@ async function triggerMultiAgentConsultation() {
     const ieltsScore = ieltsVal ? parseFloat(ieltsVal) : null;
     const priorityArea = document.getElementById("priority-area").value;
     const priorityEthnicity = document.getElementById("priority-ethnicity") ? document.getElementById("priority-ethnicity").value : "kinh";
-    const targetRegion = document.getElementById("target-region").value;
-    const targetCategory = document.getElementById("target-category").value;
+    const targetRegion = document.getElementById("target-region") ? document.getElementById("target-region").value : "Tất cả";
+    const targetCategory = document.getElementById("target-category") ? document.getElementById("target-category").value : "Tất cả";
     const targetTuition = document.getElementById("target-tuition") ? document.getElementById("target-tuition").value : "Tất cả";
     const userInterest = document.getElementById("user-interest").value.trim();
 

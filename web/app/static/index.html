@@ -665,43 +665,6 @@
                         <i class="fa-solid fa-shield-halved"></i>
                         <span>Tổng ưu tiên gốc: <strong id="preview-priority-total">+0.00 điểm</strong> (Khu vực: <span id="preview-priority-area">0.00đ</span> | Dân tộc: <span id="preview-priority-ethnicity">0.00đ</span>)</span>
                     </div>
-
-                    <div class="grid-3-cols">
-                        <div class="input-group">
-                            <label><i class="fa-solid fa-earth-americas"></i> Khu vực trường mong muốn</label>
-                            <select id="target-region">
-                                <option value="Tất cả" selected>Toàn quốc (Bắc, Trung, Nam)</option>
-                                <option value="Bắc">Miền Bắc</option>
-                                <option value="Nam">Miền Nam</option>
-                                <option value="Trung">Miền Trung</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label><i class="fa-solid fa-layer-group"></i> Lĩnh vực quan tâm</label>
-                            <select id="target-category">
-                                <option value="Tất cả" selected>Tất cả lĩnh vực</option>
-                                <option value="Công nghệ thông tin">Công nghệ thông tin</option>
-                                <option value="Kinh tế & Quản lý">Kinh tế & Quản lý</option>
-                                <option value="Khoa học Kỹ thuật">Khoa học Kỹ thuật</option>
-                                <option value="Y Dược">Y Dược</option>
-                                <option value="Xã hội & Nhân văn">Xã hội & Nhân văn</option>
-                                <option value="Khoa học Giáo dục">Khoa học Giáo dục (Sư phạm & Giáo viên)</option>
-                                <option value="Pháp luật">Pháp luật & Tư pháp</option>
-                                <option value="Du lịch & Khách sạn">Du lịch, Khách sạn & Sự kiện</option>
-                                <option value="Nông - Lâm - Ngư nghiệp">Nông - Lâm - Ngư nghiệp & Thú y</option>
-                                <option value="Nghệ thuật & Thiết kế">Nghệ thuật & Thiết kế</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label><i class="fa-solid fa-coins"></i> Học phí dự kiến</label>
-                            <select id="target-tuition">
-                                <option value="Tất cả" selected>Tất cả mức học phí</option>
-                                <option value="under_20">Tiết kiệm (&lt; 20 triệu/năm)</option>
-                                <option value="20_40">Tiêu chuẩn (20 - 40 triệu/năm)</option>
-                                <option value="over_40">Chất lượng cao (&gt; 40 triệu/năm)</option>
-                            </select>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -1037,32 +1000,6 @@
                 </div>
                 <div class="chart-wrapper">
                     <canvas id="chart-historical-benchmarks"></canvas>
-                </div>
-            </div>
-
-            <!-- Interactive Follow-up Question Card -->
-            <div class="followup-question-card mt-4">
-                <div class="followup-header">
-                    <div class="followup-icon"><i class="fa-solid fa-comments"></i></div>
-                    <div>
-                        <h4>Bạn Muốn Hỏi Câu Hỏi Khác Hoặc Thử Nguyện Vọng Ngành Khác?</h4>
-                        <p>Nhập câu hỏi mới hoặc nguyện vọng trường/ngành bất kỳ vào ô dưới đây để Hội đồng Agent đánh giá lại ngay lập tức:</p>
-                    </div>
-                </div>
-                <div class="followup-input-row">
-                    <input type="text" id="followup-query" placeholder="Ví dụ: Em muốn học Quản trị Khách sạn thì nên đăng ký trường nào ở miền Nam?..." onkeydown="handleFollowupKeydown(event)">
-                    <button type="button" class="btn-primary" onclick="submitFollowupQuestion()">
-                        <i class="fa-solid fa-paper-plane"></i> Đánh Giá Lại Ngay
-                    </button>
-                </div>
-                <div class="followup-chips">
-                    <span class="chip-label">Thử nhanh câu hỏi khác:</span>
-                    <button type="button" class="chip-btn" onclick="askQuickQuestion('Em muốn học ngành Y Đa khoa hoặc Dược học')">🩺 Y Đa khoa & Dược</button>
-                    <button type="button" class="chip-btn" onclick="askQuickQuestion('Em thích ngành Thiết kế thời trang và đồ họa')">🎨 Thiết kế Thời trang</button>
-                    <button type="button" class="chip-btn" onclick="askQuickQuestion('Em thích Logistics và Kinh doanh quốc tế ở miền Nam')">🚢 Logistics miền Nam</button>
-                    <button type="button" class="chip-btn" onclick="askQuickQuestion('Em muốn học Luật kinh tế và pháp chế doanh nghiệp')">⚖️ Luật Kinh tế</button>
-                    <button type="button" class="chip-btn" onclick="askQuickQuestion('Em thích Khoa học dữ liệu và Trí tuệ nhân tạo AI')">🤖 AI & Data Science</button>
-                    <button type="button" class="chip-btn" onclick="askQuickQuestion('Em thích Quản trị Khách sạn và Du lịch quốc tế')">🏨 Khách sạn & Du lịch</button>
                 </div>
             </div>
         </section>
